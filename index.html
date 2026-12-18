@@ -122,40 +122,6 @@
     header h1{font-size:15px}
   }
 
-  /* ---------- rating grid on phones: fits the screen, no sideways scrolling ---------- */
-  table.pgrid{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:10px}
-  table.pgrid thead th{position:sticky;top:60px;z-index:2;background:#fff;font-size:10.5px;font-weight:600;color:var(--ink-2);text-align:center;vertical-align:bottom;padding:8px 1px 6px;line-height:1.25;border-bottom:1px solid var(--line);overflow-wrap:normal;word-break:normal;hyphens:none}
-  table.pgrid thead .h-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:11px;font-weight:400;color:var(--muted);line-height:1.85;margin-top:3px;direction:rtl}
-  table.pgrid.pp thead th.grp{font-size:11.5px;color:var(--brand);border-bottom:1px solid var(--line-2);padding-bottom:4px}
-  table.pgrid.pp thead tr.nums th{top:auto;font-size:13px;color:var(--ink-2);padding:6px 0}
-  table.pgrid .sep{border-left:1px solid var(--line)}
-  table.pgrid td.pstmt{padding:14px 4px 4px;font-size:13.5px;font-weight:600;line-height:1.45;color:var(--ink)}
-  table.pgrid td.pstmt .ur{font-weight:400;font-size:12.5px;color:var(--muted);margin:3px 0 0;line-height:1.9}
-  table.pgrid tr.rrow td{border-bottom:1px solid var(--line-2);padding:0}
-  table.pgrid tr.alt td{background:#fafbfc}
-  table.pgrid td.c label{display:flex;justify-content:center;align-items:center;height:46px;cursor:pointer}
-  table.pgrid td.c input{width:22px;height:22px;margin:0;accent-color:var(--brand);cursor:pointer}
-  table.pgrid tr.error td{background:var(--err-soft)!important}
-  table.pgrid tr.error td.pstmt{color:var(--err)}
-  @media (max-width:375px){ table.pgrid thead th{font-size:9.6px;letter-spacing:-.15px} }
-  .minis{margin-top:4px}
-  .prow{padding:14px 0 6px;border-top:1px solid var(--line-2)}
-  .prow:first-child{border-top:none;padding-top:8px}
-  .prow .pstmt{font-size:14px;font-weight:600;line-height:1.45;color:var(--ink)}
-  .prow .pstmt .ur{font-weight:400;font-size:13px;color:var(--muted);margin:2px 0 0}
-  table.mini{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  table.mini th{font-size:13px;font-weight:600;color:var(--ink-2);text-align:center;padding:6px 0;background:#f7f9fa}
-  table.mini th.rl,table.mini td.rl{width:34%}
-  table.mini td{border-top:1px solid var(--line-2);text-align:center;padding:0}
-  table.mini td.rl{text-align:left;font-size:13px;font-weight:600;color:var(--ink-2);padding:4px 10px;line-height:1.2}
-  table.mini td.rl .ur{display:block;font-size:12px;font-weight:400;color:var(--muted);text-align:left;line-height:1.8;margin:0}
-  table.mini td label{display:flex;justify-content:center;align-items:center;height:46px;cursor:pointer}
-  table.mini td input{width:22px;height:22px;margin:0;accent-color:var(--brand);cursor:pointer}
-  .prow.error .pstmt{color:var(--err)}
-  .prow.error table.mini{border-color:#e7b4b0}
-  .prow.error table.mini td{background:var(--err-soft)}
-  .scale-key.m{background:#f7f9fa;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:12.5px}
-
   /* ---------- bottom navigation ---------- */
   nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
   nav .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -271,128 +237,6 @@ const NO_APPLY = ["No, I don't plan to", "Not yet, but I plan to"];
 const NONE_OF_THESE = "None of these";
 
 const screened  = a => a.role === ROLE_PRINCIPAL || a.role === ROLE_NOT_TEACHING;   // survey ends
-const notAcademy = a => a.role !== ROLE_ACADEMY;                                 lor:var(--err)}
-  .prow.error table.mini{border-color:#e7b4b0}
-  .prow.error table.mini td{background:var(--err-soft)}
-  .scale-key.m{background:#f7f9fa;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:12.5px}
-
-  /* ---------- bottom navigation ---------- */
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-  nav .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  button{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:9px 22px;cursor:pointer;border:1px solid var(--brand);line-height:1.25;min-width:112px;transition:background .15s, box-shadow .15s}
-  button .ur{display:block;font-size:12px;margin:0;text-align:center;line-height:1.8;font-weight:400;color:inherit;opacity:.85}
-  .btn-primary{background:var(--brand);color:#fff}
-  .btn-primary:hover{background:var(--brand-2)}
-  .btn-primary:disabled{opacity:.6;cursor:wait}
-  .btn-ghost{background:#fff;color:var(--brand);border-color:#cdd8dc}
-  .btn-ghost:hover{background:var(--brand-soft)}
-  button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(13,92,99,.2)}
-  .hidden{display:none!important}
-  .sending{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
-
-  /* ---------- welcome / done / misc ---------- */
-  .welcome p{margin:0 0 12px;color:var(--ink-2)}
-  .welcome .divider{border:none;border-top:1px solid var(--line);margin:16px 0}
-  .done{text-align:center;padding:56px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .done .tick{width:56px;height:56px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 14px;font-size:28px}
-  .done h2{font-size:22px;font-weight:650;margin:0 0 4px}
-  .done .ur{text-align:center}
-  .done p{color:var(--ink-2)}
-  .banner{background:#fff8e6;border:1px solid #f1d38a;padding:10px 12px;border-radius:10px;margin-bottom:16px;font-size:13.5px}
-</style>
-</head>
-<body>
-<header>
-  <div class="inner">
-    <div class="brand"><div class="mark">TCF</div><h1>Dastak Teacher Survey</h1></div>
-    <div class="h-ur">دستک ٹیچر سروے</div>
-  </div>
-  <div class="progress"><div id="bar"></div></div>
-</header>
-
-<main>
-  <div id="testBanner" class="banner hidden">
-    <b>Test mode:</b> FLOW_URL has not been set yet, so responses are not being saved. The data that would be sent is shown at the end of the form.
-  </div>
-  <div id="pages"></div>
-
-  <div id="done" class="done hidden">
-    <div class="tick">✓</div>
-    <h2>Thank you!</h2>
-    <div class="ur">شکریہ! آپ کا جواب محفوظ ہو گیا ہے۔</div>
-    <p id="doneMsg">Your response has been recorded. You can now close this page.</p>
-    <pre id="debugOut" class="hidden" style="text-align:left;white-space:pre-wrap;background:#fff;border:1px solid #ddd;padding:12px;border-radius:8px;font-size:12px"></pre>
-  </div>
-  <div id="failBox" class="q error hidden">
-    <div class="label">Your response could not be sent yet (internet problem).</div>
-    <div class="ur">آپ کا جواب ابھی نہیں بھیجا جا سکا (انٹرنیٹ کا مسئلہ)۔</div>
-    <p>Don't worry, your answers are saved on this phone. Check your internet and press "Try again". You can also close the page and open the same link later; it will be sent automatically.</p>
-    <div class="ur">فکر نہ کریں، آپ کے جواب اس فون میں محفوظ ہیں۔ انٹرنیٹ چیک کریں اور "دوبارہ بھیجیں" دبائیں۔ آپ یہ صفحہ بند کر کے بعد میں یہی لنک دوبارہ کھولیں گے تو جواب خود بخود چلا جائے گا۔</div>
-    <button class="btn-primary" id="retryBtn">Try again <span class="ur">دوبارہ بھیجیں</span></button>
-  </div>
-</main>
-
-<nav id="nav">
-  <div class="inner">
-    <button class="btn-ghost" id="backBtn">← Back <span class="ur">پیچھے</span></button>
-    <button class="btn-primary" id="nextBtn">Start</button>
-  </div>
-  <div id="sendingMsg" class="sending hidden"></div>
-</nav>
-
-<script>
-/* =====================================================================
-   1) SETTINGS: paste your Power Automate HTTP URL here
-   ===================================================================== */
-const FLOW_URL = "https://default0ed7acf9d684444bab7fc579ab1e1f.3f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/e7d07c58656f4a1389b50089f366e609/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=nxwGCKFY-EuumgCPVuaJFCFN7qEjK82CZ2zEpUkWdhk";
-
-/* Dropdown list for "What area is your school/institute in?"
-   Replace with your full list of cities/villages (one per line, in quotes). */
-const AREAS = [
-  "Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Hyderabad",
-  "Peshawar","Quetta","Sukkur","Gujranwala","Sialkot","Bahawalpur","Mansehra",
-  "Abbottabad","Larkana","Mirpurkhas","Thatta","Muzaffarabad","Other"
-];
-
-/* =====================================================================
-   2) SURVEY CONTENT  (English is what gets saved; Urdu is for display only)
-   Options are written as ["English", "اردو"]. Course names and the
-   demographic section are English only.
-   ===================================================================== */
-const COURSES = [
-  "Early Childhood Education and Development (ECED): Foundations",
-  "Early Childhood Education and Development (ECED): Pedagogies & Assessment",
-  "Lesson Planning & Delivery",
-  "Soft Skills for Strong Teachers",
-  "Artificial Intelligence for Educators",
-  "Classroom Management",
-  "School Leadership Development (Core) Course",
-  "Inclusive Teaching in Primary Classrooms",
-];
-
-const AGREE4 = [
-  ["Completely Disagree", "بالکل متفق نہیں"],
-  ["Somewhat disagree", "کچھ حد تک متفق نہیں"],
-  ["Somewhat agree", "کچھ حد تک متفق"],
-  ["Completely Agree", "بالکل متفق"],
-];
-const AGREE5 = [...AGREE4, ["I have not taught in a classroom since taking this course", "اس کورس کے بعد سے میں نے کلاس روم میں نہیں پڑھایا"]];
-const FREQ = [["Never","کبھی نہیں"],["Rarely","بہت کم"],["Sometimes","کبھی کبھی"],["Frequently","اکثر"]];
-
-const SELECT_ALL = "Select all options that apply";
-const RATE_PP = "Rate each item for before and after your Dastak course.";
-const KEY_CONF = "0 = Not at all confident, 3 = Completely confident";
-
-/* Helpers used in the conditions */
-const ROLE_TEACHER = "School Teacher";
-const ROLE_PRINCIPAL = "School Principal/Coordinator";
-const ROLE_ACADEMY = "Academy/Coaching centre teacher";
-const ROLE_NOT_TEACHING = "Not teaching currently";
-const ROLE_OTHER = "Other";
-const NO_APPLY = ["No, I don't plan to", "Not yet, but I plan to"];
-const NONE_OF_THESE = "None of these";
-
-const screened  = a => a.role === ROLE_PRINCIPAL || a.role === ROLE_NOT_TEACHING;   // survey ends
 const notAcademy = a => a.role !== ROLE_ACADEMY;                                     // "$" questions
 const applied   = a => !NO_APPLY.includes(a.q6);                                     // "*" questions
 const courses   = a => a.q1 || [];
@@ -409,28 +253,28 @@ const PAGES = [
       <p>Participation in this survey is voluntary. Your responses will remain confidential and will be used only for research, learning, and improvement purposes. Individual responses will not be shared with schools, supervisors, mentors, or any other stakeholders.</p>
       <hr class="divider">
       <div class="ur">یہ سروے اُن اساتذہ کے لیے ہے جنہوں نے دستک کا ایک یا ایک سے زیادہ کورسز مکمل کیے ہیں۔</div>
-      <div class="ur">اس سروے میں حصہ لینے کا شکریہ۔ اس سروے کا مقصد دستک کورسز کے حوالے سے اساتذہ کے تجربات جاننا ہے۔ آپ کے جوابات سے ہمیں یہ سمجھنے میں مدد ملے گی کہ اساتذہ اپنی کلاسوں میں سیکھی ہوئی چیزوں کو کس طرح استعمال کرتے ہیں، کن چیزوں سے انہیں مدد ملتی ہے یا کن چیزوں کی وجہ سے انہیں مشکلات پیش آتی ہیں، اور وہ اپنے طلبہ میں کیا تبدیلیاں دیکھتے ہیں۔ اس جائزے سے دستک کی ٹیم کو اپنے کورسز اور اساتذہ کے لیے دی جانے والی مدد کو بہتر بنانے میں مدد ملے گی۔</div>
+      <div class="ur">اس سروے میں حصہ لینے کا شکریہ۔ اس سروے کا مقصد دستک کورسز کے حوالے سے اساتذہ کے تجربات جاننا ہے۔ آپ کے جوابات سے ہمیں یہ سمجھنے میں مدد ملے گی کہ اساتذہ اپنے کورسز میں سیکھی ہوئی چیزوں کو کس طرح استعمال کرتے ہیں، کن چیزوں سے انہیں مدد ملتی ہے یا کن چیزوں کی وجہ سے انہیں مشکلات پیش آتی ہیں، اور وہ اپنے طلبہ میں کیا تبدیلیاں دیکھتے ہیں۔ اس جائزے سے دستک کی ٹیم کو اپنے کورسز اور اساتذہ کے لیے دی جانے والی سپورٹ کو بہتر بنانے میں مدد ملے گی۔</div>
       <div class="ur">اس سروے میں حصہ لینا آپ کی مرضی ہے۔ آپ کے جوابات خفیہ رکھے جائیں گے اور صرف تحقیق، سیکھنے اور بہتری کے مقاصد کے لیے استعمال کیے جائیں گے۔ انفرادی جوابات اسکولوں، نگرانوں، مینٹورز یا کسی دوسرے متعلقہ فرد کے ساتھ شیئر نہیں کیے جائیں گے۔</div>
     </div>`, questions:[] },
 
   /* ---------------- Demographic Information (English only) ---------------- */
   { id:"demo", title:["Demographic Information"], questions:[
-    { id:"name", type:"text", label:"Name", ur:"نام" },
-    { id:"role", type:"radio", label:"What describes you best?", ur:"ان میں سے کون سا آپ کے بارے میں سب سے درست ہے؟",
+    { id:"name", type:"text", label:"Name" },
+    { id:"role", type:"radio", label:"What describes you best?",
       options:[ROLE_TEACHER, ROLE_PRINCIPAL, ROLE_ACADEMY, ROLE_NOT_TEACHING, {v:ROLE_OTHER, label:"Other (Please specify)", other:true}] },
-    { id:"fee", type:"radio", label:"How much is the monthly fee at your school?", ur:"آپ کے اسکول کی ماہانہ فیس کتنی ہے؟",
+    { id:"fee", type:"radio", label:"How much is the monthly fee at your school?",
       options:["Less than Rs. 3000","Less than Rs. 5000","More than Rs. 5000"],
       showIf: a => a.role === ROLE_TEACHER || a.role === ROLE_OTHER },
-    { id:"years", type:"radio", label:"How many years have you been teaching? (overall)", ur:"آپ کتنے سال سے پڑھا رہے ہیں؟ (کل ملا کر)",
+    { id:"years", type:"radio", label:"How many years have you been teaching? (overall)",
       options:["Less than 1 year","1-5 years","More than 5 years"],
       showIf: a => !screened(a) },
-    { id:"classes", type:"checkbox", label:"Which classes do you teach?", ur:"آپ کون سی کلاسز پڑھاتے ہیں؟", hint:"Select all options that apply",
+    { id:"classes", type:"checkbox", label:"Which classes do you teach?", hint:"Select all options that apply",
       options:["Kindergarten","Grades 1-5","Grades 6-8","Grades 9-10","Grades 11-12"],
       showIf: a => !screened(a) },
-    { id:"class_size", type:"radio", label:"On average, how many students are there in each class you teach?", ur:"آپ کی ہر کلاس میں عام طور پر کتنے بچے ہوتے ہیں؟",
+    { id:"class_size", type:"radio", label:"On average, how many students are there in each class you teach?",
       options:["Under 20 students","20-35 students","More than 35"],
       showIf: a => !screened(a) },
-    { id:"area", type:"text", label:"What city/area is your school/institute in?", ur:"آپ کا اسکول / ادارہ کس شہر / علاقے میں ہے؟",
+    { id:"area", type:"area", label:"What city/area is your school/institute in?",
       showIf: a => !screened(a) },
   ]},
 
@@ -596,7 +440,7 @@ const PAGES = [
     { id:"q21", type:"prepost", showIf: applied,
       label:"21. How often do your students do each of the following in your classroom?",
       ur:"آپ کی کلاس میں بچے یہ کام کتنی بار کرتے ہیں؟",
-      hint:RATE_PP, key:"0 = Never and 3 = Very often",
+      hint:RATE_PP, key:["0 = Never and 3 = Very often", "0 = کبھی نہیں، 3 = بہت زیادہ"],
       rows:[
         ["q21_1","21.1 Students take part more in lessons","بچے سبق میں زیادہ حصہ لیتے ہیں"],
         ["q21_2","21.2 Students pay attention for longer during lessons","بچے سبق کے دوران زیادہ دیر تک توجہ دیتے ہیں"],
@@ -678,10 +522,28 @@ function fillBody(q, body){
     if (q.type !== "textarea") i.type = "text";
     i.value = A[q.id] || "";
     if (q.type === "area"){
-      i.setAttribute("list","areaList"); i.autocomplete = "off";
-      const dl = document.createElement("datalist"); dl.id = "areaList";
-      dl.innerHTML = AREAS.map(a => `<option value="${esc(a)}">`).join("");
-      body.appendChild(dl);
+      i.autocomplete = "off"; i.placeholder = "Type your city or area"; i.setAttribute("autocapitalize","words");
+      const box = document.createElement("div"); box.className = "sugg hidden";
+      const showList = () => {
+        const v = i.value.trim().toLowerCase();
+        if (!v){ box.classList.add("hidden"); return; }
+        const starts = AREAS.filter(a => a.toLowerCase().startsWith(v));
+        const has = AREAS.filter(a => !a.toLowerCase().startsWith(v) && a.toLowerCase().includes(v));
+        const list = starts.concat(has).slice(0, 5);
+        if (!list.length || (list.length === 1 && list[0].toLowerCase() === v)){ box.classList.add("hidden"); return; }
+        box.innerHTML = "";
+        list.forEach(a => {
+          const b = document.createElement("div"); b.className = "sugg-item"; b.textContent = a;
+          b.addEventListener("pointerdown", e => { e.preventDefault(); i.value = a; A[q.id] = a; clearErr(q.id); box.classList.add("hidden"); });
+          box.appendChild(b);
+        });
+        box.classList.remove("hidden");
+      };
+      i.addEventListener("input", showList);
+      i.addEventListener("focus", () => { showList(); setTimeout(() => i.scrollIntoView({block:"start", behavior:"smooth"}), 250); });
+      i.addEventListener("blur", () => setTimeout(() => box.classList.add("hidden"), 150));
+      body.classList.add("area-wrap");
+      body.appendChild(box);
     }
     i.oninput = () => { A[q.id] = q.type === "area" ? i.value.trim() : i.value; clearErr(q.id); };
     body.prepend(i);
@@ -720,9 +582,6 @@ function fillBody(q, body){
     });
     syncChoice(q, body);
   }
-  else if ((q.type === "likert" || q.type === "prepost") && isPhone()){
-    fillPhoneGrid(q, body);
-  }
   else if (q.type === "likert" || q.type === "prepost"){
     if (q.key){ const k = document.createElement("div"); k.className = "scale-key"; k.innerHTML = bi(q.key); body.appendChild(k); }
     const wrap = document.createElement("div"); wrap.className = "gridwrap";
@@ -732,7 +591,7 @@ function fillBody(q, body){
       const opts = q.options.map(norm);
       cols = opts.map(o => ["", o.v]);
       t.classList.add("likert");
-      t.innerHTML = `<thead><tr><th class="stmt-h"></th>${opts.map(o => `<th class="opt-h"><div class="h-en">${esc(o.v)}</div>${o.ur ? `<div class="h-ur">${urSpan(o.ur)}</div>` : ""}</th>`).join("")}</tr></thead>`;
+      t.innerHTML = `<thead><tr><th class="stmt-h"></th>${opts.map(o => `<th class="opt-h${o.v.length > 30 ? " long" : ""}"><div class="h-en">${esc(o.v)}</div>${o.ur ? `<div class="h-ur">${urSpan(o.ur)}</div>` : ""}</th>`).join("")}</tr></thead>`;
     } else {
       cols = [0,1,2,3].map(v => ["_before", v]).concat([0,1,2,3].map(v => ["_after", v]));
       t.innerHTML = `<thead><tr><th class="stmt-h" rowspan="2"></th>
@@ -764,87 +623,9 @@ function fillBody(q, body){
     body.append(sw, wrap);
   }
 }
-const PHONE_MQ = window.matchMedia("(max-width: 640px)");
-const isPhone = () => PHONE_MQ.matches;
 
 /* Phone layout: still a grid, but it fits the screen. Each statement gets a full-width line,
    with its answer buttons on the line below, lined up under the column headings. */
-function fillPhoneMini(q, body){
-  if (q.key){ const k = document.createElement("div"); k.className = "scale-key m"; k.textContent = q.key; body.appendChild(k); }
-  const wrap = document.createElement("div"); wrap.className = "minis";
-  q.rows.forEach(([rid, text, ur]) => {
-    const blk = document.createElement("div"); blk.className = "row prow"; blk.dataset.rid = rid;
-    blk.innerHTML = `<div class="pstmt">${esc(text)}${urSpan(ur)}</div>`;
-    const t = document.createElement("table"); t.className = "mini";
-    t.innerHTML = `<thead><tr><th class="rl"></th>${[0,1,2,3].map(v => `<th>${v}</th>`).join("")}</tr></thead>`;
-    const tb = document.createElement("tbody");
-    [["_before","Before"],["_after","After"]].forEach(([suf, en]) => {
-      const key = rid + suf;
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td class="rl">${en}</td>`;
-      [0,1,2,3].forEach(v => {
-        const td = document.createElement("td"); const lab = document.createElement("label");
-        const inp = document.createElement("input"); inp.type = "radio"; inp.name = key; inp.checked = A[key] === v;
-        inp.setAttribute("aria-label", `${text}: ${en} ${v}`);
-        inp.onchange = () => {
-          A[key] = v;
-          if (rowDone(q, rid)) blk.classList.remove("error");
-          if (!wrap.querySelector(".row.error")) clearErr(q.id);
-        };
-        lab.appendChild(inp); td.appendChild(lab); tr.appendChild(td);
-      });
-      tb.appendChild(tr);
-    });
-    t.appendChild(tb); blk.appendChild(t); wrap.appendChild(blk);
-  });
-  body.appendChild(wrap);
-}
-function fillPhoneGrid(q, body){
-  if (q.type === "prepost") return fillPhoneMini(q, body);
-  if (q.key){ const k = document.createElement("div"); k.className = "scale-key m"; k.textContent = q.key; body.appendChild(k); }
-  const t = document.createElement("table"); t.className = "pgrid" + (q.type === "prepost" ? " pp" : "");
-  let cols;
-  if (q.type === "likert"){
-    const opts = q.options.map(norm);
-    cols = opts.map(o => ["", o.v]);
-    const w = opts.length === 5 ? [19,19,19,19,24] : opts.map(() => 100 / opts.length);
-    t.innerHTML = `<colgroup>${w.map(x => `<col style="width:${x}%">`).join("")}</colgroup><thead><tr>${opts.map(o => `<th><div class="h-en">${esc(o.v)}</div>${o.ur ? `<div class="h-ur">${esc(o.ur)}</div>` : ""}</th>`).join("")}</tr></thead>`;
-  } else {
-    cols = [0,1,2,3].map(v => ["_before", v]).concat([0,1,2,3].map(v => ["_after", v]));
-    t.innerHTML = `<thead><tr><th colspan="4" class="grp">Before your Dastak course</th>
-        <th colspan="4" class="grp sep">After your Dastak course</th></tr>
-      <tr class="nums">${[0,1,2,3].map(v => `<th>${v}</th>`).join("")}${[0,1,2,3].map((v,i) => `<th class="${i===0?"sep":""}">${v}</th>`).join("")}</tr></thead>`;
-  }
-  const tb = document.createElement("tbody");
-  q.rows.forEach(([rid, text, ur], ri) => {
-    const sr = document.createElement("tr"); sr.className = "row srow" + (ri % 2 ? " alt" : ""); sr.dataset.rid = rid;
-    sr.innerHTML = `<td colspan="${cols.length}" class="pstmt">${esc(text)}${urSpan(ur)}</td>`;
-    const rr = document.createElement("tr"); rr.className = "row rrow" + (ri % 2 ? " alt" : ""); rr.dataset.rid = rid;
-    cols.forEach(([suf, v], ci) => {
-      const key = rid + suf;
-      const td = document.createElement("td"); td.className = "c" + (q.type === "prepost" && ci === 4 ? " sep" : "");
-      const lab = document.createElement("label");
-      const inp = document.createElement("input"); inp.type = "radio"; inp.name = key; inp.checked = A[key] === v;
-      inp.setAttribute("aria-label", `${text}: ${suf ? (suf === "_before" ? "Before " : "After ") : ""}${v}`);
-      inp.onchange = () => {
-        A[key] = v;
-        if (rowDone(q, rid)) { sr.classList.remove("error"); rr.classList.remove("error"); }
-        if (!t.querySelector("tr.error")) clearErr(q.id);
-      };
-      lab.appendChild(inp); td.appendChild(lab); rr.appendChild(td);
-    });
-    tb.append(sr, rr);
-  });
-  t.appendChild(tb); body.appendChild(t);
-}
-/* switch layouts if the screen size changes (e.g. phone rotated) */
-PHONE_MQ.addEventListener("change", () => {
-  PAGES.forEach(p => p.questions.forEach(q => {
-    if (q.type !== "likert" && q.type !== "prepost") return;
-    const el = document.querySelector(`[data-qid="${q.id}"] .body`); if (el) fillBody(q, el);
-  }));
-  alignHeaders();
-});
 const rowDone = (q, rid) => q.type === "likert" ? A[rid] !== undefined : (A[rid + "_before"] !== undefined && A[rid + "_after"] !== undefined);
 
 /* exclusive options + "select up to N" + other textbox visibility */
