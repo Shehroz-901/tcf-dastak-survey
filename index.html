@@ -225,7 +225,7 @@ const FREQ = [["Never","کبھی نہیں"],["Rarely","بہت کم"],["Sometimes
 
 const SELECT_ALL = "Select all options that apply";
 const RATE_PP = "Rate each item for before and after your Dastak course.";
-const KEY_CONF = ["0 = Not at all confident, 3 = Completely confident", "0 = بالکل کانفیڈنٹ نہیں، 3 = مکمل کانفیڈنٹ"];
+const KEY_CONF = "0 = Not at all confident, 3 = Completely confident";
 
 /* Helpers used in the conditions */
 const ROLE_TEACHER = "School Teacher";
@@ -440,7 +440,7 @@ const PAGES = [
     { id:"q21", type:"prepost", showIf: applied,
       label:"21. How often do your students do each of the following in your classroom?",
       ur:"آپ کی کلاس میں بچے یہ کام کتنی بار کرتے ہیں؟",
-      hint:RATE_PP, key:["0 = Never and 3 = Very often", "0 = کبھی نہیں، 3 = بہت زیادہ"],
+      hint:RATE_PP, key:"0 = Never and 3 = Very often",
       rows:[
         ["q21_1","21.1 Students take part more in lessons","بچے سبق میں زیادہ حصہ لیتے ہیں"],
         ["q21_2","21.2 Students pay attention for longer during lessons","بچے سبق کے دوران زیادہ دیر تک توجہ دیتے ہیں"],
