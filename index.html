@@ -8,97 +8,128 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f4f6f8; --card:#fff; --ink:#1d2a35; --muted:#5d6b78; --line:#dde3e8;
-    --brand:#0f6e6a; --brand-soft:#e3f2f1; --err:#c0392b; --err-soft:#fdecea;
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1b2733; --ink-2:#3d4b58; --muted:#6b7884; --line:#e3e7eb; --line-2:#eef1f4;
+    --brand:#0d5c63; --brand-2:#0a4a50; --brand-soft:#eef6f6; --err:#b3261e; --err-soft:#fdf3f2;
+    --radius:12px; --shadow:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
-  header{background:var(--brand);color:#fff;padding:16px 16px 14px}
-  header .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-  header h1{margin:0;font-size:20px;font-weight:700}
-  header .h-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:16px;line-height:2;direction:rtl}
-  .progress{max-width:760px;margin:10px auto 0;height:6px;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden}
-  .progress>div{height:100%;width:0;background:#fff;transition:width .3s}
-  main{max-width:760px;margin:0 auto;padding:16px 12px 130px}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+  /* ---------- header ---------- */
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  header .inner{max-width:760px;margin:auto;padding:14px 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  header .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  header .mark{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.3px;flex:none}
+  header h1{margin:0;font-size:16.5px;font-weight:650;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .h-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:13.5px;line-height:1.9;direction:rtl;color:var(--muted);flex:none}
+  .progress{height:3px;background:var(--line-2)}
+  .progress>div{height:100%;width:0;background:var(--brand);transition:width .35s ease}
+
+  /* ---------- layout ---------- */
+  main{max-width:760px;margin:0 auto;padding:22px 14px 140px}
   .page{display:none}
-  .page.active{display:block}
-  .page h2{font-size:18px;margin:6px 4px 0}
-  .page h2 + .ur{margin:0 4px 10px}
-  .context{background:var(--brand-soft);border-left:4px solid var(--brand);padding:10px 12px;border-radius:6px;margin:0 0 14px}
-  .context .ur{color:var(--ink);margin:4px 0 0}
-  .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
-  .q.error{border-color:var(--err);background:var(--err-soft)}
-  .q .label{font-weight:600;margin-bottom:2px}
-  .q .hint{color:var(--muted);font-size:14px;margin:4px 0 6px;font-style:italic}
-  .q .hint .ur{font-style:normal;margin:0;font-size:15px}
-  .ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;line-height:2;font-size:14.5px;margin:2px 0 6px}
-  .q .label + .ur{color:#24404f;font-weight:600}
-  .errmsg{color:var(--err);font-size:14px;margin-top:8px;display:none}
-  .errmsg .ur{display:block;font-size:14px;margin:0}
+  .page.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .sec-head{margin:2px 4px 16px}
+  .overline{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
+  .page h2{font-size:20px;font-weight:650;letter-spacing:-.2px;margin:0;line-height:1.3}
+  .sec-head .ur{margin:2px 0 0;color:var(--muted)}
+  .context{background:var(--brand-soft);border:1px solid #d8ebeb;padding:12px 14px;border-radius:10px;margin:0 0 16px;font-size:14.5px;color:var(--ink-2)}
+  .context b{color:var(--brand-2)}
+  .context .ur{color:var(--ink-2);margin:4px 0 0}
+
+  /* ---------- question cards ---------- */
+  .q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 20px 18px;margin-bottom:14px}
+  .q.error{border-color:#e7b4b0;background:var(--err-soft)}
+  .q .label{font-weight:600;font-size:16px;line-height:1.45;color:var(--ink)}
+  .ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;line-height:2;font-size:14.5px;margin:2px 0 6px;color:var(--ink-2)}
+  .q .label + .ur{margin-top:6px;color:var(--ink-2)}
+  .q .hint{color:var(--muted);font-size:13.5px;margin:6px 0 4px}
+  .errmsg{color:var(--err);font-size:13.5px;margin-top:10px;display:none;font-weight:500}
+  .errmsg .ur{display:block;font-size:13.5px;margin:2px 0 0;color:var(--err)}
   .q.error .errmsg{display:block}
-  .opt{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin-top:8px;cursor:pointer;background:#fff;user-select:none}
-  .opt:hover{border-color:var(--brand)}
-  .opt input{margin-top:5px;accent-color:var(--brand);width:18px;height:18px;flex:none}
-  .opt .txt{flex:1;display:flex;flex-direction:column}
-  .opt .txt .ur{margin:0;font-size:13.5px;color:#34495e;line-height:1.95}
+
+  /* options */
+  .body{margin-top:10px}
+  .opt{display:flex;align-items:flex-start;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer;background:#fff;user-select:none;transition:border-color .15s, background .15s}
+  .opt:hover{border-color:#b9c6cf}
+  .opt input{margin:3px 0 0;accent-color:var(--brand);width:18px;height:18px;flex:none;cursor:pointer}
+  .opt .txt{flex:1;display:flex;flex-direction:column;font-size:15px;color:var(--ink)}
+  .opt .txt .ur{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.95}
   .opt.checked{border-color:var(--brand);background:var(--brand-soft)}
-  .opt.disabled{opacity:.4;cursor:not-allowed;background:#f3f3f3}
+  .opt.checked .txt{color:var(--brand-2)}
+  .opt.disabled{opacity:.45;cursor:not-allowed;background:#fafbfc}
   .opt.disabled:hover{border-color:var(--line)}
-  .other-input{margin:6px 0 0 30px;display:none;width:calc(100% - 30px)!important}
+  .other-input{margin:8px 0 0 30px;display:none;width:calc(100% - 30px)!important}
   .other-input.show{display:block}
-  input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
-  textarea{min-height:90px;resize:vertical}
-  input[type=text]:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
-  .scale-key{font-size:13px;color:var(--muted);margin-bottom:4px}
-  .scale-key .ur{font-size:14px;margin:0}
-  .gridwrap{overflow-x:auto;margin:6px -4px 0;-webkit-overflow-scrolling:touch}
+  input[type=text],textarea{width:100%;padding:11px 13px;border:1px solid #d3dae0;border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink);transition:border-color .15s, box-shadow .15s}
+  textarea{min-height:96px;resize:vertical}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(13,92,99,.12)}
+  input::placeholder,textarea::placeholder{color:#9aa5af}
+  .counter{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .scale-key{font-size:13px;color:var(--muted);margin:2px 0 4px}
+
+  /* ---------- grids ---------- */
+  .gridwrap{overflow-x:auto;margin:10px -6px 0;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line-2)}
   table.grid{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
   table.pp-grid{min-width:540px}
-  table.grid th{font-size:12px;font-weight:600;color:var(--muted);padding:6px 4px;text-align:center;vertical-align:bottom;line-height:1.25;min-width:66px}
-  table.grid th .ur{font-size:12px;text-align:center;line-height:1.9;margin:0;font-weight:400;color:var(--ink)}
-  table.grid.likert{table-layout:fixed}
-  table.grid.likert th.opt-h{vertical-align:top;padding:8px 4px 6px}
-  table.grid.likert .h-en{display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:600;color:var(--ink);line-height:1.3}
-  table.grid.likert .h-ur{border-top:1px dashed var(--line);margin-top:4px;padding-top:2px}
-  table.grid th.grp{color:var(--brand);font-size:13px;border-bottom:1px solid var(--line)}
+  table.grid th{font-size:12px;font-weight:600;color:var(--ink-2);padding:8px 4px;text-align:center;vertical-align:bottom;line-height:1.3;min-width:62px}
+  table.grid th .ur{font-size:12px;text-align:center;line-height:1.9;margin:0;font-weight:400;color:var(--muted)}
+  table.grid th.grp{color:var(--brand);font-size:12.5px;border-bottom:1px solid var(--line)}
   table.grid th.stmt-h,table.grid td.stmt{position:sticky;left:0;background:#fff;z-index:1;text-align:left;min-width:180px;max-width:250px}
+  table.grid.likert{table-layout:fixed}
   table.grid.likert th.stmt-h{width:32%}
-  table.grid td{border-top:1px solid var(--line);padding:0}
-  table.grid td.stmt{padding:8px 8px;font-weight:500}
-  table.grid td.stmt .ur{font-weight:400;font-size:13px;margin:2px 0 0;line-height:1.95}
-  table.grid td.c label{display:flex;justify-content:center;align-items:center;min-height:48px;height:100%;cursor:pointer}
-  table.grid td.c input{width:20px;height:20px;accent-color:var(--brand);cursor:pointer}
-  table.grid tbody tr:nth-child(even) td{background:#f8fafb}
+  table.grid.likert th.opt-h{vertical-align:top;padding:10px 4px 8px}
+  table.grid.likert .h-en{display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.3}
+  table.grid.likert .h-ur{border-top:1px solid var(--line-2);margin-top:5px;padding-top:2px}
+  table.grid td{border-top:1px solid var(--line-2);padding:0}
+  table.grid td.stmt{padding:10px 8px 10px 6px;font-weight:500;color:var(--ink);font-size:14px;line-height:1.45}
+  table.grid td.stmt .ur{font-weight:400;font-size:13px;margin:3px 0 0;line-height:1.95;color:var(--muted)}
+  table.grid td.c label{display:flex;justify-content:center;align-items:center;min-height:50px;height:100%;cursor:pointer}
+  table.grid td.c input{width:19px;height:19px;accent-color:var(--brand);cursor:pointer}
+  table.grid tbody tr:nth-child(even) td{background:#fafbfc}
   table.grid tbody tr:hover td{background:var(--brand-soft)}
-  table.grid .sep{border-left:2px solid var(--line)}
+  table.grid .sep{border-left:1px solid var(--line)}
   table.grid tr.error td{background:var(--err-soft)!important}
   table.grid tr.error td.stmt{color:var(--err)}
-  .swipe{display:none;font-size:12px;color:var(--muted);margin-top:6px}
-  .swipe .ur{display:block;font-size:13px;margin:0}
+  .swipe{display:none;font-size:12px;color:var(--muted);margin-top:8px}
   @media (max-width:600px){
     .swipe{display:block}
     table.grid th.stmt-h,table.grid td.stmt{min-width:140px;max-width:160px;font-size:13px}
+    .q{padding:16px 14px 14px}
+    header h1{font-size:15px}
   }
-  nav{z-index:10;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px}
-  nav .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;gap:10px}
-  button{font:inherit;font-weight:600;border-radius:8px;padding:8px 18px;cursor:pointer;border:1px solid var(--brand);line-height:1.3}
-  button .ur{display:block;font-size:14px;margin:0;text-align:center;line-height:1.9;font-weight:400}
+
+  /* ---------- bottom navigation ---------- */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  nav .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  button{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:9px 22px;cursor:pointer;border:1px solid var(--brand);line-height:1.25;min-width:112px;transition:background .15s, box-shadow .15s}
+  button .ur{display:block;font-size:12px;margin:0;text-align:center;line-height:1.8;font-weight:400;color:inherit;opacity:.85}
   .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-2)}
   .btn-primary:disabled{opacity:.6;cursor:wait}
-  .btn-ghost{background:#fff;color:var(--brand)}
+  .btn-ghost{background:#fff;color:var(--brand);border-color:#cdd8dc}
+  .btn-ghost:hover{background:var(--brand-soft)}
+  button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(13,92,99,.2)}
   .hidden{display:none!important}
-  .done{text-align:center;padding:50px 16px}
-  .done h2{font-size:22px}
+  .sending{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+
+  /* ---------- welcome / done / misc ---------- */
+  .welcome p{margin:0 0 12px;color:var(--ink-2)}
+  .welcome .divider{border:none;border-top:1px solid var(--line);margin:16px 0}
+  .done{text-align:center;padding:56px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .done .tick{width:56px;height:56px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 14px;font-size:28px}
+  .done h2{font-size:22px;font-weight:650;margin:0 0 4px}
   .done .ur{text-align:center}
-  .banner{background:#fff4e5;border:1px solid #f0c27b;padding:10px 12px;border-radius:8px;margin-bottom:14px;font-size:14px}
-  .counter{font-size:13px;color:var(--muted);margin-top:6px}
-  .sending{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+  .done p{color:var(--ink-2)}
+  .banner{background:#fff8e6;border:1px solid #f1d38a;padding:10px 12px;border-radius:10px;margin-bottom:16px;font-size:13.5px}
 </style>
 </head>
 <body>
 <header>
   <div class="inner">
-    <h1>TCF Dastak Teacher Survey</h1>
+    <div class="brand"><div class="mark">TCF</div><h1>Dastak Teacher Survey</h1></div>
     <div class="h-ur">دستک ٹیچر سروے</div>
   </div>
   <div class="progress"><div id="bar"></div></div>
@@ -111,6 +142,7 @@
   <div id="pages"></div>
 
   <div id="done" class="done hidden">
+    <div class="tick">✓</div>
     <h2>Thank you!</h2>
     <div class="ur">شکریہ! آپ کا جواب محفوظ ہو گیا ہے۔</div>
     <p id="doneMsg">Your response has been recorded. You can now close this page.</p>
@@ -127,7 +159,7 @@
 
 <nav id="nav">
   <div class="inner">
-    <button class="btn-ghost" id="backBtn">Back <span class="ur">پیچھے</span></button>
+    <button class="btn-ghost" id="backBtn">← Back <span class="ur">پیچھے</span></button>
     <button class="btn-primary" id="nextBtn">Start</button>
   </div>
   <div id="sendingMsg" class="sending hidden"></div>
@@ -196,11 +228,11 @@ const CONTEXT = `For the questions in this section, think about the most recent 
 
 const PAGES = [
   { id:"welcome", title:["Welcome","خوش آمدید"], html: `
-    <div class="q">
+    <div class="q welcome">
       <p>This survey is to be filled out by teachers who have completed one or more Dastak courses.</p>
       <p>Thank you for taking part in this survey. The purpose of this survey is to gather insights into teachers’ experiences with <b>Dastak</b> courses. Your responses will help us understand how teachers use what they learn in their classrooms, what supports or hinders this, and what changes they notice in their students. This evaluation will guide the Dastak team in improving its courses and the support offered to teachers.</p>
       <p>Participation in this survey is voluntary. Your responses will remain confidential and will be used only for research, learning, and improvement purposes. Individual responses will not be shared with schools, supervisors, mentors, or any other stakeholders.</p>
-      <hr style="border:none;border-top:1px solid var(--line);margin:14px 0">
+      <hr class="divider">
       <div class="ur">یہ سروے اُن اساتذہ کے لیے ہے جنہوں نے دستک کا ایک یا ایک سے زیادہ کورسز مکمل کیے ہیں۔</div>
       <div class="ur">اس سروے میں حصہ لینے کا شکریہ۔ اس سروے کا مقصد دستک کورسز کے حوالے سے اساتذہ کے تجربات جاننا ہے۔ آپ کے جوابات سے ہمیں یہ سمجھنے میں مدد ملے گی کہ اساتذہ اپنی کلاسوں میں سیکھی ہوئی چیزوں کو کس طرح استعمال کرتے ہیں، کن چیزوں سے انہیں مدد ملتی ہے یا کن چیزوں کی وجہ سے انہیں مشکلات پیش آتی ہیں، اور وہ اپنے طلبہ میں کیا تبدیلیاں دیکھتے ہیں۔ اس جائزے سے دستک کی ٹیم کو اپنے کورسز اور اساتذہ کے لیے دی جانے والی مدد کو بہتر بنانے میں مدد ملے گی۔</div>
       <div class="ur">اس سروے میں حصہ لینا آپ کی مرضی ہے۔ آپ کے جوابات خفیہ رکھے جائیں گے اور صرف تحقیق، سیکھنے اور بہتری کے مقاصد کے لیے استعمال کیے جائیں گے۔ انفرادی جوابات اسکولوں، نگرانوں، مینٹورز یا کسی دوسرے متعلقہ فرد کے ساتھ شیئر نہیں کیے جائیں گے۔</div>
@@ -600,8 +632,8 @@ function refresh(){
 }
 
 const BTN = {
-  start: `Start <span class="ur">شروع کریں</span>`,
-  next: `Next <span class="ur">آگے</span>`,
+  start: `Start survey <span class="ur">شروع کریں</span>`,
+  next: `Next → <span class="ur">آگے</span>`,
   submit: `Submit <span class="ur">جمع کریں</span>`,
 };
 function updateNav(){
@@ -612,6 +644,8 @@ function updateNav(){
   const vis = PAGES.map((_, i) => i).filter(visiblePage);
   const pos = Math.max(0, vis.indexOf(cur));
   document.getElementById("bar").style.width = (vis.length > 1 ? pos / (vis.length - 1) * 100 : 0) + "%";
+  const ol = document.querySelector(".page.active .overline");
+  if (ol) ol.textContent = cur === 0 ? "Introduction" : `Section ${pos} of ${vis.length - 1}`;
 }
 const nextVisible = from => { for (let i = from + 1; i < PAGES.length; i++) if (visiblePage(i)) return i; return -1; };
 const prevVisible = from => { for (let i = from - 1; i >= 0; i--) if (visiblePage(i)) return i; return 0; };
@@ -765,7 +799,7 @@ document.getElementById("retryBtn").onclick = async () => {
 /* ---------- start ---------- */
 PAGES.forEach(p => {
   const sec = document.createElement("section"); sec.className = "page";
-  sec.innerHTML = `<h2>${esc(p.title[0])}</h2>${urSpan(p.title[1])}` + (p.context ? `<div class="context">${p.context}</div>` : "") + (p.html || "");
+  sec.innerHTML = `<div class="sec-head"><div class="overline"></div><h2>${esc(p.title[0])}</h2>${urSpan(p.title[1])}</div>` + (p.context ? `<div class="context">${p.context}</div>` : "") + (p.html || "");
   p.questions.forEach(q => sec.appendChild(buildQuestion(q)));
   pagesEl.appendChild(sec);
 });
