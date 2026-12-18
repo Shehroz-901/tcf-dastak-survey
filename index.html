@@ -101,6 +101,24 @@
     header h1{font-size:15px}
   }
 
+  /* ---------- rating grid on phones: fits the screen, no sideways scrolling ---------- */
+  table.pgrid{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:10px}
+  table.pgrid thead th{position:sticky;top:60px;z-index:2;background:#fff;font-size:10.5px;font-weight:600;color:var(--ink-2);text-align:center;vertical-align:bottom;padding:8px 1px 6px;line-height:1.25;border-bottom:1px solid var(--line);overflow-wrap:normal;word-break:normal;hyphens:none}
+  table.pgrid thead .h-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:11px;font-weight:400;color:var(--muted);line-height:1.85;margin-top:3px;direction:rtl}
+  table.pgrid.pp thead th.grp{font-size:11.5px;color:var(--brand);border-bottom:1px solid var(--line-2);padding-bottom:4px}
+  table.pgrid.pp thead tr.nums th{top:auto;font-size:13px;color:var(--ink-2);padding:6px 0}
+  table.pgrid .sep{border-left:1px solid var(--line)}
+  table.pgrid td.pstmt{padding:12px 4px 2px;font-size:14px;font-weight:600;line-height:1.45;color:var(--ink)}
+  table.pgrid td.pstmt .ur{font-weight:400;font-size:13px;color:var(--muted);margin:2px 0 0}
+  table.pgrid tr.rrow td{border-bottom:1px solid var(--line-2);padding:0}
+  table.pgrid tr.alt td{background:#fafbfc}
+  table.pgrid td.c label{display:flex;justify-content:center;align-items:center;height:46px;cursor:pointer}
+  table.pgrid td.c input{width:22px;height:22px;margin:0;accent-color:var(--brand);cursor:pointer}
+  table.pgrid tr.error td{background:var(--err-soft)!important}
+  table.pgrid tr.error td.pstmt{color:var(--err)}
+  @media (max-width:375px){ table.pgrid thead th{font-size:9.6px;letter-spacing:-.15px} }
+  .scale-key.m{background:#f7f9fa;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:12.5px}
+
   /* ---------- bottom navigation ---------- */
   nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
   nav .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -545,6 +563,9 @@ function fillBody(q, body){
     });
     syncChoice(q, body);
   }
+  else if ((q.type === "likert" || q.type === "prepost") && isPhone()){
+    fillPhoneGrid(q, body);
+  }
   else if (q.type === "likert" || q.type === "prepost"){
     if (q.key){ const k = document.createElement("div"); k.className = "scale-key"; k.innerHTML = bi(q.key); body.appendChild(k); }
     const wrap = document.createElement("div"); wrap.className = "gridwrap";
@@ -586,6 +607,56 @@ function fillBody(q, body){
     body.append(sw, wrap);
   }
 }
+const PHONE_MQ = window.matchMedia("(max-width: 640px)");
+const isPhone = () => PHONE_MQ.matches;
+
+/* Phone layout: still a grid, but it fits the screen. Each statement gets a full-width line,
+   with its answer buttons on the line below, lined up under the column headings. */
+function fillPhoneGrid(q, body){
+  if (q.key){ const k = document.createElement("div"); k.className = "scale-key m"; k.textContent = q.key; body.appendChild(k); }
+  const t = document.createElement("table"); t.className = "pgrid" + (q.type === "prepost" ? " pp" : "");
+  let cols;
+  if (q.type === "likert"){
+    const opts = q.options.map(norm);
+    cols = opts.map(o => ["", o.v]);
+    const w = opts.length === 5 ? [19,19,19,19,24] : opts.map(() => 100 / opts.length);
+    t.innerHTML = `<colgroup>${w.map(x => `<col style="width:${x}%">`).join("")}</colgroup><thead><tr>${opts.map(o => `<th><div class="h-en">${esc(o.v)}</div>${o.ur ? `<div class="h-ur">${esc(o.ur)}</div>` : ""}</th>`).join("")}</tr></thead>`;
+  } else {
+    cols = [0,1,2,3].map(v => ["_before", v]).concat([0,1,2,3].map(v => ["_after", v]));
+    t.innerHTML = `<thead><tr><th colspan="4" class="grp">Before your Dastak course<div class="h-ur">دستک کورس سے پہلے</div></th>
+        <th colspan="4" class="grp sep">After your Dastak course<div class="h-ur">دستک کورس کے بعد</div></th></tr>
+      <tr class="nums">${[0,1,2,3].map(v => `<th>${v}</th>`).join("")}${[0,1,2,3].map((v,i) => `<th class="${i===0?"sep":""}">${v}</th>`).join("")}</tr></thead>`;
+  }
+  const tb = document.createElement("tbody");
+  q.rows.forEach(([rid, text, ur], ri) => {
+    const sr = document.createElement("tr"); sr.className = "row srow" + (ri % 2 ? " alt" : ""); sr.dataset.rid = rid;
+    sr.innerHTML = `<td colspan="${cols.length}" class="pstmt">${esc(text)}${urSpan(ur)}</td>`;
+    const rr = document.createElement("tr"); rr.className = "row rrow" + (ri % 2 ? " alt" : ""); rr.dataset.rid = rid;
+    cols.forEach(([suf, v], ci) => {
+      const key = rid + suf;
+      const td = document.createElement("td"); td.className = "c" + (q.type === "prepost" && ci === 4 ? " sep" : "");
+      const lab = document.createElement("label");
+      const inp = document.createElement("input"); inp.type = "radio"; inp.name = key; inp.checked = A[key] === v;
+      inp.setAttribute("aria-label", `${text}: ${suf ? (suf === "_before" ? "Before " : "After ") : ""}${v}`);
+      inp.onchange = () => {
+        A[key] = v;
+        if (rowDone(q, rid)) { sr.classList.remove("error"); rr.classList.remove("error"); }
+        if (!t.querySelector("tr.error")) clearErr(q.id);
+      };
+      lab.appendChild(inp); td.appendChild(lab); rr.appendChild(td);
+    });
+    tb.append(sr, rr);
+  });
+  t.appendChild(tb); body.appendChild(t);
+}
+/* switch layouts if the screen size changes (e.g. phone rotated) */
+PHONE_MQ.addEventListener("change", () => {
+  PAGES.forEach(p => p.questions.forEach(q => {
+    if (q.type !== "likert" && q.type !== "prepost") return;
+    const el = document.querySelector(`[data-qid="${q.id}"] .body`); if (el) fillBody(q, el);
+  }));
+  alignHeaders();
+});
 const rowDone = (q, rid) => q.type === "likert" ? A[rid] !== undefined : (A[rid + "_before"] !== undefined && A[rid + "_after"] !== undefined);
 
 /* exclusive options + "select up to N" + other textbox visibility */
@@ -686,7 +757,7 @@ function validatePage(pi){
     const ok = answered(q);
     el.classList.toggle("error", !ok);
     if (q.type === "likert" || q.type === "prepost")
-      el.querySelectorAll("tr.row").forEach(r => r.classList.toggle("error", !rowDone(q, r.dataset.rid)));
+      el.querySelectorAll(".row").forEach(r => r.classList.toggle("error", !rowDone(q, r.dataset.rid)));
     if (!ok && !first) first = el;
   });
   if (first) first.scrollIntoView({behavior:"smooth", block:"center"});
