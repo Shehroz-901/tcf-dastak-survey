@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCF Dastak Teacher Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#1d2a35; --muted:#5d6b78; --line:#dde3e8;
+    --brand:#0f6e6a; --brand-soft:#e3f2f1; --err:#c0392b; --err-soft:#fdecea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+  header{background:var(--brand);color:#fff;padding:16px 16px 14px}
+  header .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  header h1{margin:0;font-size:20px;font-weight:700}
+  header .h-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:16px;line-height:2;direction:rtl}
+  .progress{max-width:760px;margin:10px auto 0;height:6px;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden}
+  .progress>div{height:100%;width:0;background:#fff;transition:width .3s}
+  main{max-width:760px;margin:0 auto;padding:16px 12px 130px}
+  .page{display:none}
+  .page.active{display:block}
+  .page h2{font-size:18px;margin:6px 4px 0}
+  .page h2 + .ur{margin:0 4px 10px}
+  .context{background:var(--brand-soft);border-left:4px solid var(--brand);padding:10px 12px;border-radius:6px;margin:0 0 14px}
+  .context .ur{color:var(--ink);margin:4px 0 0}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+  .q.error{border-color:var(--err);background:var(--err-soft)}
+  .q .label{font-weight:600;margin-bottom:2px}
+  .q .hint{color:var(--muted);font-size:14px;margin:4px 0 6px;font-style:italic}
+  .q .hint .ur{font-style:normal;margin:0;font-size:15px}
+  .ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;line-height:2.15;font-size:16px;margin:2px 0 6px}
+  .q .label + .ur{color:#24404f;font-weight:600}
+  .errmsg{color:var(--err);font-size:14px;margin-top:8px;display:none}
+  .errmsg .ur{display:block;font-size:14px;margin:0}
+  .q.error .errmsg{display:block}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin-top:8px;cursor:pointer;background:#fff;user-select:none}
+  .opt:hover{border-color:var(--brand)}
+  .opt input{margin-top:5px;accent-color:var(--brand);width:18px;height:18px;flex:none}
+  .opt .txt{flex:1;display:flex;flex-direction:column}
+  .opt .txt .ur{margin:0;font-size:15px;color:#34495e;line-height:2}
+  .opt.checked{border-color:var(--brand);background:var(--brand-soft)}
+  .opt.disabled{opacity:.4;cursor:not-allowed;background:#f3f3f3}
+  .opt.disabled:hover{border-color:var(--line)}
+  .other-input{margin:6px 0 0 30px;display:none;width:calc(100% - 30px)!important}
+  .other-input.show{display:block}
+  input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  input[type=text]:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+  .scale-key{font-size:13px;color:var(--muted);margin-bottom:4px}
+  .scale-key .ur{font-size:14px;margin:0}
+  .gridwrap{overflow-x:auto;margin:6px -4px 0;-webkit-overflow-scrolling:touch}
+  table.grid{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
+  table.pp-grid{min-width:540px}
+  table.grid th{font-size:12px;font-weight:600;color:var(--muted);padding:6px 4px;text-align:center;vertical-align:bottom;line-height:1.25;min-width:66px}
+  table.grid th .ur{font-size:13px;text-align:center;line-height:1.9;margin:2px 0 0;font-weight:400;color:var(--ink)}
+  table.grid th.grp{color:var(--brand);font-size:13px;border-bottom:1px solid var(--line)}
+  table.grid th.stmt-h,table.grid td.stmt{position:sticky;left:0;background:#fff;z-index:1;text-align:left;min-width:180px;max-width:250px}
+  table.grid td{border-top:1px solid var(--line);padding:0}
+  table.grid td.stmt{padding:8px 8px;font-weight:500}
+  table.grid td.stmt .ur{font-weight:400;font-size:14px;margin:2px 0 0;line-height:2}
+  table.grid td.c label{display:flex;justify-content:center;align-items:center;min-height:48px;height:100%;cursor:pointer}
+  table.grid td.c input{width:20px;height:20px;accent-color:var(--brand);cursor:pointer}
+  table.grid tbody tr:nth-child(even) td{background:#f8fafb}
+  table.grid tbody tr:hover td{background:var(--brand-soft)}
+  table.grid .sep{border-left:2px solid var(--line)}
+  table.grid tr.error td{background:var(--err-soft)!important}
+  table.grid tr.error td.stmt{color:var(--err)}
+  .swipe{display:none;font-size:12px;color:var(--muted);margin-top:6px}
+  .swipe .ur{display:block;font-size:13px;margin:0}
+  @media (max-width:600px){
+    .swipe{display:block}
+    table.grid th.stmt-h,table.grid td.stmt{min-width:140px;max-width:160px;font-size:13px}
+  }
+  nav{z-index:10;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px}
+  nav .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;gap:10px}
+  button{font:inherit;font-weight:600;border-radius:8px;padding:8px 18px;cursor:pointer;border:1px solid var(--brand);line-height:1.3}
+  button .ur{display:block;font-size:14px;margin:0;text-align:center;line-height:1.9;font-weight:400}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:disabled{opacity:.6;cursor:wait}
+  .btn-ghost{background:#fff;color:var(--brand)}
+  .hidden{display:none!important}
+  .done{text-align:center;padding:50px 16px}
+  .done h2{font-size:22px}
+  .done .ur{text-align:center}
+  .banner{background:#fff4e5;border:1px solid #f0c27b;padding:10px 12px;border-radius:8px;margin-bottom:14px;font-size:14px}
+  .counter{font-size:13px;color:var(--muted);margin-top:6px}
+  .sending{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>TCF Dastak Teacher Survey</h1>
+    <div class="h-ur">دستک ٹیچر سروے</div>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+</header>
+
+<main>
+  <div id="testBanner" class="banner hidden">
+    <b>Test mode:</b> FLOW_URL has not been set yet, so responses are not being saved. The data that would be sent is shown at the end of the form.
+  </div>
+  <div id="pages"></div>
+
+  <div id="done" class="done hidden">
+    <h2>Thank you!</h2>
+    <div class="ur">شکریہ! آپ کا جواب محفوظ ہو گیا ہے۔</div>
+    <p id="doneMsg">Your response has been recorded. You can now close this page.</p>
+    <pre id="debugOut" class="hidden" style="text-align:left;white-space:pre-wrap;background:#fff;border:1px solid #ddd;padding:12px;border-radius:8px;font-size:12px"></pre>
+  </div>
+  <div id="failBox" class="q error hidden">
+    <div class="label">Your response could not be sent yet (internet problem).</div>
+    <div class="ur">آپ کا جواب ابھی نہیں بھیجا جا سکا (انٹرنیٹ کا مسئلہ)۔</div>
+    <p>Don't worry, your answers are saved on this phone. Check your internet and press "Try again". You can also close the page and open the same link later; it will be sent automatically.</p>
+    <div class="ur">فکر نہ کریں، آپ کے جواب اس فون میں محفوظ ہیں۔ انٹرنیٹ چیک کریں اور "دوبارہ بھیجیں" دبائیں۔ آپ یہ صفحہ بند کر کے بعد میں یہی لنک دوبارہ کھولیں گے تو جواب خود بخود چلا جائے گا۔</div>
+    <button class="btn-primary" id="retryBtn">Try again <span class="ur">دوبارہ بھیجیں</span></button>
+  </div>
+</main>
+
+<nav id="nav">
+  <div class="inner">
+    <button class="btn-ghost" id="backBtn">Back <span class="ur">پیچھے</span></button>
+    <button class="btn-primary" id="nextBtn">Start</button>
+  </div>
+  <div id="sendingMsg" class="sending hidden"></div>
+</nav>
+
+<script>
+/* =====================================================================
+   1) SETTINGS: paste your Power Automate HTTP URL here
+   ===================================================================== */
+const FLOW_URL = "https://default0ed7acf9d684444bab7fc579ab1e1f.3f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/e7d07c58656f4a1389b50089f366e609/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=nxwGCKFY-EuumgCPVuaJFCFN7qEjK82CZ2zEpUkWdhk";
+
+/* Dropdown list for "What area is your school/institute in?"
+   Replace with your full list of cities/villages (one per line, in quotes). */
+const AREAS = [
+  "Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Hyderabad",
+  "Peshawar","Quetta","Sukkur","Gujranwala","Sialkot","Bahawalpur","Mansehra",
+  "Abbottabad","Larkana","Mirpurkhas","Thatta","Muzaffarabad","Other"
+];
+
+/* =====================================================================
+   2) SURVEY CONTENT  (English is what gets saved; Urdu is for display only)
+   Options are written as ["English", "اردو"]. Course names and the
+   demographic section are English only.
+   ===================================================================== */
+const COURSES = [
+  "Early Childhood Education and Development (ECED): Foundations",
+  "Early Childhood Education and Development (ECED): Pedagogies & Assessment",
+  "Lesson Planning & Delivery",
+  "Soft Skills for Strong Teachers",
+  "Artificial Intelligence for Educators",
+  "Classroom Management",
+  "School Leadership Development (Core) Course",
+  "Inclusive Teaching in Primary Classrooms",
+];
+
+const AGREE4 = [
+  ["Completely Disagree", "بالکل متفق نہیں"],
+  ["Somewhat disagree", "کچھ حد تک متفق نہیں"],
+  ["Somewhat agree", "کچھ حد تک متفق"],
+  ["Completely Agree", "بالکل متفق"],
+];
+const AGREE5 = [...AGREE4, ["I have not taught in a classroom since taking this course", "اس کورس کے بعد سے میں نے کلاس روم میں نہیں پڑھایا"]];
+const FREQ = [["Never","کبھی نہیں"],["Rarely","بہت کم"],["Sometimes","کبھی کبھی"],["Frequently","اکثر"]];
+
+const SELECT_ALL = ["Select all options that apply", "جتنے جواب درست ہوں، سب چنیں"];
+const RATE_PP = ["Rate each item for before and after your Dastak course.", "ہر بات کے لیے دستک کورس سے پہلے اور بعد کی ریٹنگ دیں۔"];
+const KEY_CONF = ["0 = Not at all confident, 3 = Completely confident", "0 = بالکل کانفیڈنٹ نہیں، 3 = مکمل کانفیڈنٹ"];
+
+/* Helpers used in the conditions */
+const ROLE_TEACHER = "School Teacher";
+const ROLE_PRINCIPAL = "School Principal/Coordinator";
+const ROLE_ACADEMY = "Academy/Coaching centre teacher";
+const ROLE_NOT_TEACHING = "Not teaching currently";
+const ROLE_OTHER = "Other";
+const NO_APPLY = ["No, I don't plan to", "Not yet, but I plan to"];
+const NONE_OF_THESE = "None of these";
+
+const screened  = a => a.role === ROLE_PRINCIPAL || a.role === ROLE_NOT_TEACHING;   // survey ends
+const notAcademy = a => a.role !== ROLE_ACADEMY;                                     // "$" questions
+const applied   = a => !NO_APPLY.includes(a.q6);                                     // "*" questions
+const courses   = a => a.q1 || [];
+const recent    = a => courses(a).length === 1 ? courses(a)[0] : (a.q1_1 || "");
+
+const CONTEXT = `For the questions in this section, think about the most recent Dastak course you completed: <b data-recent></b>
+  <div class="ur">اس حصے کے سوالوں کے لیے دستک کے اُس کورس کے بارے میں سوچیں جو آپ نے سب سے آخر میں مکمل کیا۔</div>`;
+
+const PAGES = [
+  { id:"welcome", title:["Welcome","خوش آمدید"], html: `
+    <div class="q">
+      <p>This survey is to be filled out by teachers who have completed one or more Dastak courses.</p>
+      <p>Thank you for taking part in this survey. The purpose of this survey is to gather insights into teachers’ experiences with <b>Dastak</b> courses. Your responses will help us understand how teachers use what they learn in their classrooms, what supports or hinders this, and what changes they notice in their students. This evaluation will guide the Dastak team in improving its courses and the support offered to teachers.</p>
+      <p>Participation in this survey is voluntary. Your responses will remain confidential and will be used only for research, learning, and improvement purposes. Individual responses will not be shared with schools, supervisors, mentors, or any other stakeholders.</p>
+      <hr style="border:none;border-top:1px solid var(--line);margin:14px 0">
+      <div class="ur">یہ سروے اُن اساتذہ کے لیے ہے جنہوں نے دستک کا ایک یا ایک سے زیادہ کورسز مکمل کیے ہیں۔</div>
+      <div class="ur">اس سروے میں حصہ لینے کا شکریہ۔ اس سروے کا مقصد دستک کورسز کے حوالے سے اساتذہ کے تجربات جاننا ہے۔ آپ کے جوابات سے ہمیں یہ سمجھنے میں مدد ملے گی کہ اساتذہ اپنی کلاسوں میں سیکھی ہوئی چیزوں کو کس طرح استعمال کرتے ہیں، کن چیزوں سے انہیں مدد ملتی ہے یا کن چیزوں کی وجہ سے انہیں مشکلات پیش آتی ہیں، اور وہ اپنے طلبہ میں کیا تبدیلیاں دیکھتے ہیں۔ اس جائزے سے دستک کی ٹیم کو اپنے کورسز اور اساتذہ کے لیے دی جانے والی مدد کو بہتر بنانے میں مدد ملے گی۔</div>
+      <div class="ur">اس سروے میں حصہ لینا آپ کی مرضی ہے۔ آپ کے جوابات خفیہ رکھے جائیں گے اور صرف تحقیق، سیکھنے اور بہتری کے مقاصد کے لیے استعمال کیے جائیں گے۔ انفرادی جوابات اسکولوں، نگرانوں، مینٹورز یا کسی دوسرے متعلقہ فرد کے ساتھ شیئر نہیں کیے جائیں گے۔</div>
+    </div>`, questions:[] },
+
+  /* ---------------- Demographic Information (English only) ---------------- */
+  { id:"demo", title:["Demographic Information"], questions:[
+    { id:"name", type:"text", label:"Name" },
+    { id:"role", type:"radio", label:"What describes you best?",
+      options:[ROLE_TEACHER, ROLE_PRINCIPAL, ROLE_ACADEMY, ROLE_NOT_TEACHING, {v:ROLE_OTHER, label:"Other (Please specify)", other:true}] },
+    { id:"fee", type:"radio", label:"How much is the monthly fee at your school?",
+      options:["Less than Rs. 3000","Less than Rs. 5000","More than Rs. 5000"],
+      showIf: a => a.role === ROLE_TEACHER || a.role === ROLE_OTHER },
+    { id:"years", type:"radio", label:"How many years have you been teaching? (overall)",
+      options:["Less than 1 year","1-5 years","More than 5 years"],
+      showIf: a => !screened(a) },
+    { id:"classes", type:"checkbox", label:"Which classes do you teach?", hint:"Select all options that apply",
+      options:["Kindergarten","Grades 1-5","Grades 6-8","Grades 9-10","Grades 11-12"],
+      showIf: a => !screened(a) },
+    { id:"class_size", type:"radio", label:"On average, how many students are there in each class you teach?",
+      options:["Under 20 students","20-35 students","More than 35"],
+      showIf: a => !screened(a) },
+    { id:"area", type:"area", label:"What area is your school/institute in?", hint:"Start typing and choose from the list",
+      showIf: a => !screened(a) },
+  ]},
+
+  /* ---------------- Dastak Enrolment ---------------- */
+  { id:"enrol", title:["Dastak Enrolment","دستک کورس"], questions:[
+    { id:"q1", type:"checkbox", label:"1. Which Dastak course(s) have you enrolled in/taken?",
+      ur:"آپ نے دستک کے کون سے کورسز کیے ہیں؟", hint:SELECT_ALL, options:COURSES },
+    { id:"q1_1", type:"radio", label:"1.1 Which of these courses did you finish most recently?",
+      ur:"ان میں سے کون سا کورس آپ نے سب سے آخر میں مکمل کیا؟",
+      dynamicOptions: a => courses(a),                       // only the courses ticked in Q1
+      showIf: a => courses(a).length > 1 },
+    { id:"ctx_enrol", type:"info", html: `For the questions below, think about the most recent Dastak course you completed: <b data-recent></b>
+      <div class="ur">نیچے دیے گئے سوالوں کے لیے دستک کے اُس کورس کے بارے میں سوچیں جو آپ نے سب سے آخر میں مکمل کیا۔</div>`,
+      showIf: a => recent(a) !== "" },
+    { id:"q2", type:"radio", label:"2. Who registered you for this course?",
+      ur:"اس کورس کے لیے آپ کی رجسٹریشن کس نے کروائی تھی؟",
+      options:[["I registered myself","میں نے خود رجسٹریشن کروائی"],["My school registered me","میرے اسکول نے میری رجسٹریشن کروائی"]] },
+    { id:"q3", type:"radio", label:"3. Did your school principal or coordinator also take the same Dastak course as you?",
+      ur:"کیا آپ کے اسکول کے پرنسپل یا کوآرڈینیٹر نے بھی آپ کے ساتھ دستک کا یہی کورس کیا تھا؟",
+      options:[["Yes, at the same time as me","ہاں، میرے ساتھ ہی"],["Yes, but at a different time","ہاں، لیکن کسی اور وقت"],["No","نہیں"],["Not sure","معلوم نہیں"]],
+      showIf: notAcademy },
+    { id:"q4", type:"radio", label:"4. How did you attend this course?", ur:"آپ نے یہ کورس کیسے کیا؟",
+      options:[["Online","آن لائن"],["In person","ان پرسن (خود جا کر)"]] },
+    { id:"q4_1", type:"radio", label:"4.1 Which device did you mainly use for the Dastak course?",
+      ur:"دستک کورس کے لیے آپ نے زیادہ تر کون سی ڈیوائس استعمال کی؟",
+      options:[["My own phone","اپنا فون"],["A phone or laptop I share with family or others","فیملی یا کسی اور کے ساتھ شیئر کیا ہوا فون یا لیپ ٹاپ"],
+               ["My own laptop or computer","اپنا لیپ ٹاپ یا کمپیوٹر"],["School laptop or computer","اسکول کا لیپ ٹاپ یا کمپیوٹر"]],
+      showIf: a => a.q4 === "Online" },
+    { id:"q5", type:"radio", label:"5. How often do you have access to the internet when you need it?",
+      ur:"جب آپ کو انٹرنیٹ کی ضرورت ہو تو کتنی بار مل جاتا ہے؟",
+      options:[["Rarely","بہت کم"],["Sometimes","کبھی کبھی"],["Always","ہمیشہ"]] },
+  ]},
+
+  /* ---------------- Application/Uptake ---------------- */
+  { id:"apply", title:["Application/Uptake","سیکھی ہوئی باتوں کا استعمال"], context:CONTEXT, questions:[
+    { id:"q6", type:"radio", label:"6. Since finishing this course, have you tried any of the ideas or methods you learnt in your classroom?",
+      ur:"کورس ختم کرنے کے بعد، کیا آپ نے کورس میں سیکھا ہوا کوئی آئیڈیا یا طریقہ اپنی کلاس میں آزمایا ہے؟",
+      options:[[NO_APPLY[0],"نہیں، اور ارادہ بھی نہیں"],[NO_APPLY[1],"ابھی نہیں، لیکن ارادہ ہے"],["Yes, sometimes","ہاں، کبھی کبھی"],["Yes, regularly","ہاں، باقاعدگی سے"]] },
+    { id:"q6_1", type:"textarea", label:"6.1 Please give an example of the idea or method you have used in your classroom?",
+      ur:"کوئی ایک مثال دیں کہ آپ نے اپنی کلاس میں کون سا آئیڈیا یا طریقہ استعمال کیا؟",
+      showIf: applied },
+    { id:"q7", type:"radio", label:"7. How much of what you learnt in this course was new to you?",
+      ur:"اس کورس میں آپ نے جو سیکھا، اس میں سے کتنا آپ کے لیے نیا تھا؟",
+      options:[["None of it was new","کچھ بھی نیا نہیں تھا"],["A little bit was new","تھوڑا سا نیا تھا"],["Some of it was new","کچھ حصہ نیا تھا"],
+               ["Most of it was new","زیادہ تر نیا تھا"],["Everything was new","سب کچھ نیا تھا"]] },
+  ]},
+
+  /* ---------------- Course Design / Resources ---------------- */
+  { id:"design", title:["Course Design / Resources","کورس ڈیزائن / ریسورسز"], context:CONTEXT, questions:[
+    { id:"q8", type:"likert", showIf: applied,
+      label:"8. To what extent do you agree or disagree with the following statements about the Dastak course you most recently completed?",
+      ur:"آپ نے دستک کا جو کورس سب سے آخر میں مکمل کیا، اس کے بارے میں نیچے دی گئی باتوں سے آپ کس حد تک متفق ہیں؟",
+      options: AGREE5, rows:[
+        ["q8_1","8.1 In my course, I felt comfortable asking questions or making mistakes.","کورس میں مجھے سوال پوچھنے یا غلطی کرنے میں کوئی جھجک محسوس نہیں ہوئی۔"],
+        ["q8_2","8.2 The course assignments helped me apply what I learned in my classroom.","کورس کی اسائنمنٹس سے مجھے سیکھی ہوئی باتیں اپنی کلاس میں استعمال کرنے میں مدد ملی۔"],
+        ["q8_3","8.3 The handouts provided in this course helped me apply what I learned in my classroom.","کورس میں دیے گئے ہینڈ آؤٹس سے مجھے سیکھی ہوئی باتیں اپنی کلاس میں استعمال کرنے میں مدد ملی۔"],
+      ]},
+  ]},
+
+  /* ---------------- Change in teacher confidence ---------------- */
+  { id:"confidence", title:["Change in teacher confidence","ٹیچر کے کانفیڈنس میں تبدیلی"], questions:[
+    { id:"q9", type:"prepost", showIf: applied,
+      label:"9. Since participating in Dastak, to what extent are you confident in your ability to do each of the following in your classroom?",
+      ur:"دستک میں حصہ لینے کے بعد، آپ اپنی کلاس میں یہ کام کرنے کے بارے میں کتنا کانفیڈنٹ ہیں؟",
+      hint:RATE_PP, key:KEY_CONF,
+      rows:[
+        ["q9_1","9.1 Use questioning techniques that push students to think critically","ایسے سوال پوچھنا جن سے بچے گہرائی سے سوچیں"],
+        ["q9_2","9.2 Adapt your teaching when students don't understand","جب بچوں کو سمجھ نہ آئے تو پڑھانے کا طریقہ بدلنا"],
+        ["q9_3","9.3 Keep students engaged during a lesson","سبق کے دوران بچوں کی دلچسپی قائم رکھنا"],
+      ]},
+    { id:"q10", type:"prepost", showIf: applied,
+      label:"10. Since participating in Dastak, to what extent are you confident in your ability to do each of the following in your classroom?",
+      ur:"دستک میں حصہ لینے کے بعد، آپ اپنی کلاس میں یہ کام کرنے کے بارے میں کتنا کانفیڈنٹ ہیں؟",
+      hint:RATE_PP, key:KEY_CONF,
+      rows:[
+        ["q10_1","10.1 Create a classroom where students feel safe","ایسی کلاس بنانا جہاں بچے خود کو محفوظ محسوس کریں"],
+        ["q10_2","10.2 Stay calm when a classroom situation becomes stressful","کلاس میں مشکل یا پریشانی والی صورتحال میں پُرسکون رہنا"],
+        ["q10_3","10.3 Give instructions that students understand the first time","ایسی ہدایات دینا جو بچے پہلی بار میں سمجھ جائیں"],
+        ["q10_4","10.4 Understand how a student is feeling before responding to them","بچے کو جواب دینے سے پہلے یہ سمجھنا کہ وہ کیسا محسوس کر رہا ہے"],
+        ["q10_5","10.5 Talk with students about a problem in a solution-focused way","بچوں سے کسی مسئلے پر اس طرح بات کرنا کہ اس کا حل نکلے"],
+      ]},
+  ]},
+
+  /* ---------------- Barriers/Enablers ---------------- */
+  { id:"barriers", title:["Barriers/Enablers","مشکلات اور مدد"], questions:[
+    { id:"q11", type:"likert", showIf: a => applied(a) && notAcademy(a),
+      label:"11. Thinking about the school where you taught when you took your Dastak course(s), to what extent do you agree or disagree with the following statements?",
+      ur:"دستک کورس کے وقت آپ جس اسکول میں پڑھا رہے تھے، اس کے بارے میں سوچیں۔ نیچے دی گئی باتوں سے آپ کس حد تک متفق ہیں؟",
+      options: AGREE5, rows:[
+        ["q11_1","11.1 Other teachers at my school are supportive when I try new methods.","جب میں نئے طریقے آزماؤں تو میرے اسکول کے دوسرے ٹیچرز ساتھ دیتے ہیں۔"],
+        ["q11_2","11.2 My school head/principal is supportive when I try new approaches.","جب میں نئے طریقے آزماؤں تو اسکول ہیڈ / پرنسپل ساتھ دیتے ہیں۔"],
+        ["q11_3","11.3 My school head/principal gives feedback when I try new approaches","جب میں نئے طریقے آزماؤں تو اسکول ہیڈ / پرنسپل فیڈبیک دیتے ہیں۔"],
+        ["q11_4","11.4 I have enough time to prepare for using new ideas or methods in my classroom.","اپنی کلاس میں نئے آئیڈیاز یا طریقے استعمال کرنے کی تیاری کے لیے میرے پاس کافی وقت ہوتا ہے۔"],
+        ["q11_5","11.5 I have the basic resources I need to try new ideas or methods.","نئے آئیڈیاز یا طریقے آزمانے کے لیے ضروری بنیادی ریسورسز میرے پاس موجود ہیں۔"],
+        ["q11_6","11.6 At my school, I feel (felt) comfortable trying new ideas or methods even if it does not go well the first time.","اسکول میں مجھے نیا آئیڈیا یا طریقہ آزمانے میں جھجک نہیں ہوتی (تھی)، چاہے پہلی بار ٹھیک نہ ہو۔"],
+      ]},
+    { id:"q12", type:"checkbox", max:3,
+      label:"12. Which of these, if any, have made it difficult for you to apply what you learned in your classroom?",
+      ur:"ان میں سے کن چیزوں کی وجہ سے سیکھی ہوئی باتیں اپنی کلاس میں استعمال کرنا مشکل ہوا؟",
+      hint:["Select up to 3", "زیادہ سے زیادہ 3 جواب چنیں"],
+      options:[
+        ["I was not sure how to lead an activity in my class","مجھے یقین نہیں تھا کہ کلاس میں ایکٹیویٹی کیسے کروانی ہے"],
+        ["I have too much work at school, or pressure to finish the syllabus/prepare for exams","اسکول میں کام بہت زیادہ ہے، یا سلیبس ختم کرنے / امتحانوں کی تیاری کا دباؤ ہے"],
+        ["I don't have a phone, internet or other technology","میرے پاس فون، انٹرنیٹ یا کوئی اور ٹیکنالوجی نہیں ہے"],
+        ["My students' behaviour makes new activities hard to manage","بچوں کے رویے کی وجہ سے نئی ایکٹیویٹیز سنبھالنا مشکل ہوتا ہے"],
+        ["I have too many household responsibilities","گھر کی ذمہ داریاں بہت زیادہ ہیں"],
+        ["My class has too many students","میری کلاس میں بچے بہت زیادہ ہیں"],
+        ["Parents are not supportive (or parents don't support new methods)","والدین ساتھ نہیں دیتے (یا نئے طریقوں کو سپورٹ نہیں کرتے)"],
+        ["Dastak course content not relevant to my classroom","دستک کورس کا کانٹینٹ میری کلاس کے لیے کارآمد نہیں تھا"],
+        {v:"Nothing has made it harder", ur:"کسی چیز سے مشکل نہیں ہوئی", exclusive:true},
+        {v:"Other", label:"Other (please write)", ur:"کوئی اور (لکھیں)", other:true},
+      ]},
+    { id:"q13", type:"checkbox", showIf: applied,
+      label:"13. Which of these, if any, have made it easier for you to apply what you learned in your classroom?",
+      ur:"ان میں سے کن چیزوں سے سیکھی ہوئی باتیں اپنی کلاس میں استعمال کرنا آسان ہوا؟",
+      hint:SELECT_ALL,
+      options:[
+        ["Handouts from Dastak course","دستک کورس کے ہینڈ آؤٹس"],
+        ["My students enjoyed it/responded well when I tried it","جب میں نے آزمایا تو بچوں کو اچھا لگا / انہوں نے اچھا رسپانس دیا"],
+        ["Support from my Dastak mentor","دستک مینٹور کی سپورٹ"],
+        ["Other teachers at my school took the course with me","میرے اسکول کے دوسرے ٹیچرز نے بھی میرے ساتھ کورس کیا"],
+        ["My school head/principal was very encouraging","اسکول ہیڈ / پرنسپل نے بہت حوصلہ افزائی کی"],
+        ["Dastak's course assignments","دستک کورس کی اسائنمنٹس"],
+        {v:"Nothing has helped", ur:"کسی چیز سے مدد نہیں ملی", exclusive:true},
+        {v:"Other", label:"Other (please write)", ur:"کوئی اور (لکھیں)", other:true},
+      ]},
+  ]},
+
+  /* ---------------- Support and Community after Dastak ---------------- */
+  { id:"community", title:["Support and Community after Dastak (WhatsApp Community)","دستک کے بعد سپورٹ اور کمیونٹی (واٹس ایپ کمیونٹی)"], questions:[
+    { id:"q14", type:"radio",
+      label:"14. Are you part of the Dastak graduates' WhatsApp group “Seekho aur Sikhao - Dastak Learning Community”?",
+      ur:"کیا آپ دستک گریجویٹس کے واٹس ایپ گروپ “سیکھو اور سکھاؤ - دستک لرننگ کمیونٹی” کا حصہ ہیں؟",
+      options:[["Yes, and I take part in it","ہاں، اور میں اس میں حصہ لیتی / لیتا ہوں"],["Yes, but I mostly just read messages","ہاں، لیکن زیادہ تر صرف میسجز پڑھتی / پڑھتا ہوں"],
+               ["Yes, but I rarely look at it","ہاں، لیکن بہت کم دیکھتی / دیکھتا ہوں"],["No","نہیں"]] },
+    { id:"q15", type:"likert", showIf: a => applied(a) && !!a.q14 && a.q14 !== "No",
+      label:"15. To what extent do you agree or disagree with the following statements about the Dastak WhatsApp group, “Seekho aur Sikhao - Dastak Learning Community”?",
+      ur:"دستک کے واٹس ایپ گروپ “سیکھو اور سکھاؤ - دستک لرننگ کمیونٹی” کے بارے میں نیچے دی گئی باتوں سے آپ کس حد تک متفق ہیں؟",
+      options: AGREE4, rows:[
+        ["q15_1","15.1 The WhatsApp group for this course helped me keep using what I learned.","اس کورس کے واٹس ایپ گروپ سے مجھے سیکھی ہوئی باتیں استعمال کرتے رہنے میں مدد ملی۔"],
+        ["q15_2","15.2 Talking with other teachers from the course helped me keep using what I learned.","کورس کے دوسرے ٹیچرز سے بات کر کے مجھے سیکھی ہوئی باتیں استعمال کرتے رہنے میں مدد ملی۔"],
+        ["q15_3","15.3 Teachers from the course gave me ideas I have used in my classroom.","کورس کے ٹیچرز نے مجھے ایسے آئیڈیاز دیے جو میں نے اپنی کلاس میں استعمال کیے۔"],
+      ]},
+    { id:"q16", type:"checkbox", label:"16. Have you shared what you learned with your colleagues?",
+      ur:"کیا آپ نے جو سیکھا وہ اپنے کولیگز کے ساتھ شیئر کیا ہے؟", hint:SELECT_ALL,
+      options:[{v:"Not yet", ur:"ابھی نہیں", exclusive:true}, ["Informally","غیر رسمی طور پر (عام بات چیت میں)"], ["In a staff meeting or training","اسٹاف میٹنگ یا ٹریننگ میں"]] },
+    { id:"q17", type:"radio", label:"17. Since the course ended, how often have you been in contact with your mentor?",
+      ur:"کورس ختم ہونے کے بعد، آپ کا اپنے مینٹور سے کتنا رابطہ رہا؟", options:FREQ },
+    { id:"q18", type:"radio", label:"18. Since the course ended, how often have you been in contact with other teachers who took the same course (in person, by phone or on WhatsApp)?",
+      ur:"کورس ختم ہونے کے بعد، اسی کورس کے دوسرے ٹیچرز سے آپ کا کتنا رابطہ رہا؟ (ان پرسن، فون پر یا واٹس ایپ پر)", options:FREQ },
+    { id:"q19", type:"radio", showIf: applied,
+      label:"19. When you try a new idea or method in your classroom, how often do you share ideas, questions or experiences with other teachers from the Dastak course?",
+      ur:"جب آپ اپنی کلاس میں کوئی نیا آئیڈیا یا طریقہ آزماتے ہیں، تو کتنی بار دستک کورس کے دوسرے ٹیچرز کے ساتھ آئیڈیاز، سوالات یا تجربات شیئر کرتے ہیں؟", options:FREQ },
+    { id:"q20", type:"checkbox", showIf: applied,
+      label:"20. If you were stuck using a new idea or method, who did you ask for support?",
+      ur:"اگر کوئی نیا آئیڈیا یا طریقہ استعمال کرتے ہوئے آپ کو مشکل پیش آئی، تو آپ نے کس سے سپورٹ لی؟", hint:SELECT_ALL,
+      options:[["Mentor","مینٹور"],["Other course participants","کورس کے دوسرے پارٹیسپنٹس"],["Colleagues","کولیگز"],["School leader","اسکول لیڈر"],
+               ["AI","اے آئی (AI)"],{v:"Nobody", ur:"کسی سے نہیں", exclusive:true},{v:"Other", ur:"کوئی اور (لکھیں)", other:true}] },
+  ]},
+
+  /* ---------------- Perceived Change in Students ---------------- */
+  { id:"students", title:["Perceived Change in Students","بچوں میں نظر آنے والی تبدیلی"], questions:[
+    { id:"q21", type:"prepost", showIf: applied,
+      label:"21. How often do your students do each of the following in your classroom?",
+      ur:"آپ کی کلاس میں بچے یہ کام کتنی بار کرتے ہیں؟",
+      hint:RATE_PP, key:["0 = Never and 3 = Very often","0 = کبھی نہیں، 3 = بہت زیادہ"],
+      rows:[
+        ["q21_1","21.1 Students take part more in lessons","بچے سبق میں زیادہ حصہ لیتے ہیں"],
+        ["q21_2","21.2 Students pay attention for longer during lessons","بچے سبق کے دوران زیادہ دیر تک توجہ دیتے ہیں"],
+        ["q21_3","21.3 Students ask more questions in class","بچے کلاس میں زیادہ سوال پوچھتے ہیں"],
+        ["q21_4","21.4 Students explain their thinking or give reasons for their answers","بچے اپنی سوچ سمجھاتے ہیں یا اپنے جواب کی وجہ بتاتے ہیں"],
+        ["q21_5","21.5 Students complete set tasks more often","بچے دیا گیا کام زیادہ مکمل کرتے ہیں"],
+        ["q21_6","21.6 Students help or work with other students more","بچے دوسرے بچوں کی زیادہ مدد کرتے ہیں یا مل کر کام کرتے ہیں"],
+      ]},
+    { id:"q22", type:"radio", label:"22. Thinking about your Dastak experience, what has been the most important change for you as a teacher?",
+      ur:"دستک کے تجربے کے بارے میں سوچیں، ایک ٹیچر کے طور پر آپ میں سب سے اہم تبدیلی کیا آئی ہے؟",
+      hint:["Please select one","صرف ایک جواب چنیں"],
+      options:[
+        ["I feel less alone with the challenges I face as a teacher","ٹیچر کے طور پر اپنی مشکلات میں اب میں خود کو کم اکیلا محسوس کرتی / کرتا ہوں"],
+        ["I enjoy working and learning with other staff more","مجھے دوسرے اسٹاف کے ساتھ کام کرنے اور سیکھنے میں زیادہ مزہ آتا ہے"],
+        ["I am more motivated to keep improving my teaching","میں اپنی ٹیچنگ کو بہتر بناتے رہنے کے لیے زیادہ موٹیویٹڈ ہوں"],
+        ["I feel more confident in speaking up among colleagues and school leaders","کولیگز اور اسکول لیڈرز کے سامنے بات کرنے میں زیادہ کانفیڈنٹ محسوس کرتی / کرتا ہوں"],
+        ["I feel prouder to be a teacher/teaching professional","مجھے ٹیچر / ٹیچنگ پروفیشنل ہونے پر زیادہ فخر ہے"],
+        ["Using what I learnt has made me better at my work","سیکھی ہوئی باتیں استعمال کرنے سے میرا کام بہتر ہو گیا ہے"],
+        [NONE_OF_THESE,"ان میں سے کوئی نہیں"],
+        {v:"Other", label:"Other (please specify)", ur:"کوئی اور (وضاحت کریں)", other:true},
+      ]},
+    { id:"q23", type:"textarea", optional:true, showIf: a => a.q22 !== NONE_OF_THESE,
+      label:"23. Would you like to share more about this change or any related experience? (Optional)",
+      ur:"کیا آپ اس تبدیلی یا اس سے جڑے کسی تجربے کے بارے میں مزید بتانا چاہیں گے؟ (ضروری نہیں)" },
+    { id:"q24", type:"textarea", optional:true, label:"24. Do you have any recommendations on how to improve the Dastak program? (Optional)",
+      ur:"دستک پروگرام کو بہتر بنانے کے لیے کیا آپ کے پاس کوئی مشورہ ہے؟ (ضروری نہیں)" },
+  ]},
+];
+
+
+/* =====================================================================
+   3) FORM ENGINE (no need to edit below this line)
+   ===================================================================== */
+const A = {};                       // all answers
+const norm = o => Array.isArray(o) ? {v:o[0], ur:o[1]} : (typeof o === "string" ? {v:o} : o);
+const optLabel = o => o.label || o.v;
+const getOpts = q => q.dynamicOptions ? q.dynamicOptions(A).map(v => ({v})) : q.options.map(norm);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const urSpan = (t, cls="ur") => t ? `<div class="${cls}">${esc(t)}</div>` : "";
+const bi = pair => Array.isArray(pair) ? `${esc(pair[0])} ${urSpan(pair[1])}` : esc(pair || "");
+const pagesEl = document.getElementById("pages");
+let cur = 0;
+
+function visibleQ(q, pi){
+  if (pi > 1 && screened(A)) return false;
+  return q.showIf ? !!q.showIf(A) : true;
+}
+function visiblePage(pi){
+  const p = PAGES[pi];
+  if (pi === 0) return true;
+  if (pi > 1 && screened(A)) return false;
+  return p.questions.some(q => q.type !== "info" && visibleQ(q, pi));
+}
+
+/* ---------- builders ---------- */
+function buildQuestion(q){
+  const box = document.createElement("div");
+  box.className = q.type === "info" ? "context" : "q";
+  box.dataset.qid = q.id;
+  if (q.type === "info"){ box.innerHTML = q.html; return box; }
+  let h = `<div class="label">${esc(q.label)}</div>${urSpan(q.ur)}`;
+  if (q.hint) h += `<div class="hint">${bi(q.hint)}</div>`;
+  box.innerHTML = h;
+  const body = document.createElement("div");
+  body.className = "body";
+  box.appendChild(body);
+  fillBody(q, body);
+  const err = document.createElement("div");
+  err.className = "errmsg";
+  err.innerHTML = `Please answer this question. <div class="ur">براہِ مہربانی اس سوال کا جواب دیں۔</div>`;
+  box.appendChild(err);
+  return box;
+}
+
+function fillBody(q, body){
+  body.innerHTML = "";
+  if (q.type === "text" || q.type === "textarea" || q.type === "area"){
+    const i = document.createElement(q.type === "textarea" ? "textarea" : "input");
+    if (q.type !== "textarea") i.type = "text";
+    i.value = A[q.id] || "";
+    if (q.type === "area"){
+      i.setAttribute("list","areaList"); i.autocomplete = "off";
+      const dl = document.createElement("datalist"); dl.id = "areaList";
+      dl.innerHTML = AREAS.map(a => `<option value="${esc(a)}">`).join("");
+      body.appendChild(dl);
+    }
+    i.oninput = () => { A[q.id] = q.type === "area" ? i.value.trim() : i.value; clearErr(q.id); };
+    body.prepend(i);
+  }
+  else if (q.type === "radio" || q.type === "checkbox"){
+    const opts = getOpts(q);
+    q._sig = opts.map(o => o.v).join("|");
+    opts.forEach(o => {
+      const lab = document.createElement("label"); lab.className = "opt";
+      const inp = document.createElement("input");
+      inp.type = q.type; inp.name = q.id; inp.value = o.v;
+      const txt = document.createElement("span"); txt.className = "txt";
+      txt.innerHTML = `<span>${esc(optLabel(o))}</span>${o.ur ? `<span class="ur">${esc(o.ur)}</span>` : ""}`;
+      lab.append(inp, txt);
+      body.appendChild(lab);
+      if (o.other){
+        const other = document.createElement("input"); other.type = "text"; other.className = "other-input";
+        other.placeholder = "Please specify / وضاحت کریں"; other.value = A[q.id + "_other"] || "";
+        other.oninput = () => { A[q.id + "_other"] = other.value; clearErr(q.id); };
+        body.appendChild(other);
+      }
+      inp.onchange = () => {
+        if (q.type === "radio") A[q.id] = o.v;
+        else {
+          let arr = A[q.id] || [];
+          if (inp.checked){
+            if (o.exclusive) arr = [o.v];                       // exclusive -> clear everything else
+            else arr = arr.filter(v => !opts.find(x => x.v === v && x.exclusive)).concat(o.v);
+          } else arr = arr.filter(v => v !== o.v);
+          A[q.id] = arr;
+        }
+        clearErr(q.id);
+        syncChoice(q, body);
+        refresh();
+      };
+    });
+    syncChoice(q, body);
+  }
+  else if (q.type === "likert" || q.type === "prepost"){
+    if (q.key){ const k = document.createElement("div"); k.className = "scale-key"; k.innerHTML = bi(q.key); body.appendChild(k); }
+    const wrap = document.createElement("div"); wrap.className = "gridwrap";
+    const t = document.createElement("table"); t.className = "grid" + (q.type === "prepost" ? " pp-grid" : "");
+    let cols;   // [answerKeySuffix, value]
+    if (q.type === "likert"){
+      const opts = q.options.map(norm);
+      cols = opts.map(o => ["", o.v]);
+      t.innerHTML = `<thead><tr><th class="stmt-h"></th>${opts.map(o => `<th>${esc(o.v)}${urSpan(o.ur)}</th>`).join("")}</tr></thead>`;
+    } else {
+      cols = [0,1,2,3].map(v => ["_before", v]).concat([0,1,2,3].map(v => ["_after", v]));
+      t.innerHTML = `<thead><tr><th class="stmt-h" rowspan="2"></th>
+          <th colspan="4" class="grp">Before your Dastak course${urSpan("دستک کورس سے پہلے")}</th>
+          <th colspan="4" class="grp sep">After your Dastak course${urSpan("دستک کورس کے بعد")}</th></tr>
+        <tr>${[0,1,2,3].map(v => `<th>${v}</th>`).join("")}${[0,1,2,3].map((v,i) => `<th class="${i===0?"sep":""}">${v}</th>`).join("")}</tr></thead>`;
+    }
+    const tb = document.createElement("tbody");
+    q.rows.forEach(([rid, text, ur]) => {
+      const tr = document.createElement("tr"); tr.className = "row"; tr.dataset.rid = rid;
+      const st = document.createElement("td"); st.className = "stmt"; st.innerHTML = esc(text) + urSpan(ur); tr.appendChild(st);
+      cols.forEach(([suf, v], ci) => {
+        const key = rid + suf;
+        const td = document.createElement("td"); td.className = "c" + (q.type === "prepost" && ci === 4 ? " sep" : "");
+        const lab = document.createElement("label");
+        const inp = document.createElement("input"); inp.type = "radio"; inp.name = key; inp.checked = A[key] === v;
+        inp.onchange = () => {
+          A[key] = v;
+          if (rowDone(q, rid)) tr.classList.remove("error");
+          if (!t.querySelector("tr.error")) clearErr(q.id);
+        };
+        lab.appendChild(inp); td.appendChild(lab); tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t);
+    const sw = document.createElement("div"); sw.className = "swipe";
+    sw.innerHTML = `← Swipe the table left/right to see all options → <div class="ur">← سارے جواب دیکھنے کے لیے ٹیبل کو دائیں بائیں کھسکائیں →</div>`;
+    body.append(sw, wrap);
+  }
+}
+const rowDone = (q, rid) => q.type === "likert" ? A[rid] !== undefined : (A[rid + "_before"] !== undefined && A[rid + "_after"] !== undefined);
+
+/* exclusive options + "select up to N" + other textbox visibility */
+function syncChoice(q, body){
+  const opts = getOpts(q);
+  const sel = q.type === "radio" ? (A[q.id] ? [A[q.id]] : []) : (A[q.id] || []);
+  const exclusiveOn = q.type === "checkbox" && sel.some(v => opts.find(o => o.v === v && o.exclusive));
+  const atMax = q.type === "checkbox" && q.max && sel.length >= q.max;
+  body.querySelectorAll("label.opt").forEach((lab, i) => {
+    const o = opts[i], inp = lab.querySelector("input");
+    const checked = sel.includes(o.v);
+    inp.checked = checked;
+    let disabled = false;
+    if (exclusiveOn && !o.exclusive) disabled = true;           // "Nothing / Never / Not yet" ticked -> lock the rest
+    if (atMax && !checked) disabled = true;                      // max reached -> lock unticked ones
+    inp.disabled = disabled;
+    lab.classList.toggle("checked", checked);
+    lab.classList.toggle("disabled", disabled);
+    const next = lab.nextElementSibling;
+    if (o.other && next && next.classList.contains("other-input")) next.classList.toggle("show", checked);
+  });
+  if (q.max){
+    let el = body.parentElement.querySelector(".counter");
+    if (!el){ el = document.createElement("div"); el.className = "counter"; body.after(el); }
+    el.textContent = `${sel.length} of ${q.max} selected  /  ${q.max} میں سے ${sel.length} منتخب`;
+  }
+}
+
+/* ---------- visibility / dynamic refresh ---------- */
+function refresh(){
+  // keep Q1a valid: drop a "most recent" answer that is no longer ticked in Q1
+  if (A.q1_recent && !courses(A).includes(A.q1_recent)) delete A.q1_recent;
+  PAGES.forEach((p, pi) => p.questions.forEach(q => {
+    const el = document.querySelector(`[data-qid="${q.id}"]`);
+    if (!el) return;
+    el.classList.toggle("hidden", !visibleQ(q, pi));
+    if (q.dynamicOptions){
+      const sig = q.dynamicOptions(A).join("|");
+      if (sig !== q._sig) fillBody(q, el.querySelector(".body"));
+    }
+  }));
+  document.querySelectorAll("[data-recent]").forEach(e => e.textContent = recent(A) || "—");
+  updateNav();
+}
+
+const BTN = {
+  start: `Start <span class="ur">شروع کریں</span>`,
+  next: `Next <span class="ur">آگے</span>`,
+  submit: `Submit <span class="ur">جمع کریں</span>`,
+};
+function updateNav(){
+  const back = document.getElementById("backBtn"), next = document.getElementById("nextBtn");
+  back.classList.toggle("hidden", cur === 0);
+  const isLast = nextVisible(cur) === -1;
+  next.innerHTML = cur === 0 ? BTN.start : (isLast ? BTN.submit : BTN.next);
+  const vis = PAGES.map((_, i) => i).filter(visiblePage);
+  const pos = Math.max(0, vis.indexOf(cur));
+  document.getElementById("bar").style.width = (vis.length > 1 ? pos / (vis.length - 1) * 100 : 0) + "%";
+}
+const nextVisible = from => { for (let i = from + 1; i < PAGES.length; i++) if (visiblePage(i)) return i; return -1; };
+const prevVisible = from => { for (let i = from - 1; i >= 0; i--) if (visiblePage(i)) return i; return 0; };
+
+function show(pi){
+  cur = pi;
+  document.querySelectorAll(".page").forEach((p, i) => p.classList.toggle("active", i === pi));
+  refresh();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- validation ---------- */
+function clearErr(id){ const el = document.querySelector(`[data-qid="${id}"]`); if (el) el.classList.remove("error"); }
+function answered(q){
+  const v = A[q.id];
+  const otherOk = () => { const oth = getOpts(q).find(o => o.other); return !(oth && [].concat(v).includes(oth.v) && !(A[q.id + "_other"] || "").trim()); };
+  switch (q.type){
+    case "text": case "textarea": case "area": return !!(v && String(v).trim());
+    case "radio": return !!v && otherOk();
+    case "checkbox": return !!(v && v.length) && otherOk();
+    case "likert": case "prepost": return q.rows.every(([rid]) => rowDone(q, rid));
+  }
+  return true;
+}
+function validatePage(pi){
+  let first = null;
+  PAGES[pi].questions.forEach(q => {
+    if (q.type === "info" || q.optional || !visibleQ(q, pi)) return;
+    const el = document.querySelector(`[data-qid="${q.id}"]`);
+    const ok = answered(q);
+    el.classList.toggle("error", !ok);
+    if (q.type === "likert" || q.type === "prepost")
+      el.querySelectorAll("tr.row").forEach(r => r.classList.toggle("error", !rowDone(q, r.dataset.rid)));
+    if (!ok && !first) first = el;
+  });
+  if (first) first.scrollIntoView({behavior:"smooth", block:"center"});
+  return !first;
+}
+
+/* ---------- build the row that goes to SharePoint / Excel ---------- */
+const RESPONSE_ID = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
+function buildRow(){
+  const row = {
+    response_id: RESPONSE_ID,                 // same id on every retry -> duplicates can be removed later
+    submitted_at: new Date().toISOString(),
+    status: screened(A) ? "screened_out" : "complete",
+    most_recent_course: screened(A) ? "" : recent(A),
+  };
+  PAGES.forEach((p, pi) => p.questions.forEach(q => {
+    if (q.type === "info") return;
+    const vis = visibleQ(q, pi);
+    const val = k => vis && A[k] !== undefined ? A[k] : "";
+    if (q.type === "likert") q.rows.forEach(([rid]) => row[rid] = val(rid));
+    else if (q.type === "prepost") q.rows.forEach(([rid]) => { row[rid + "_before"] = val(rid + "_before"); row[rid + "_after"] = val(rid + "_after"); });
+    else {
+      const v = val(q.id);
+      row[q.id] = Array.isArray(v) ? v.join("; ") : v;
+      if (!q.dynamicOptions && (q.options || []).map(norm).some(o => o.other)) row[q.id + "_other"] = val(q.id + "_other");
+    }
+  }));
+  return row;
+}
+
+/* ---------- sending: safe against slow internet and a busy server ----------
+   - the answer is saved on the phone BEFORE sending, and removed only after the server confirms
+   - automatic retries (5 tries, waiting longer each time) if the server is busy or internet drops
+   - anything unsent is retried automatically the next time the link is opened                    */
+const QUEUE_KEY = "dastak_queue_v2";
+const readQueue = () => { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch(_) { return []; } };
+const writeQueue = q => { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch(_) {} };
+const enqueue = row => writeQueue(readQueue().filter(r => r.response_id !== row.response_id).concat(row));
+const dequeue = id => writeQueue(readQueue().filter(r => r.response_id !== id));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const flowReady = () => FLOW_URL && !FLOW_URL.startsWith("PASTE_");
+
+async function sendOnce(row){
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 60000);
+  try {
+    const res = await fetch(FLOW_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(row), signal: ctrl.signal });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+  } finally { clearTimeout(timer); }
+}
+async function sendWithRetry(row, onTry){
+  const waits = [0, 3000, 8000, 20000, 45000];        // ~1.5 minutes in total, plus random spread
+  let lastErr;
+  for (let i = 0; i < waits.length; i++){
+    if (waits[i]) await sleep(waits[i] + Math.random() * 3000);
+    if (onTry) onTry(i + 1, waits.length);
+    try { await sendOnce(row); return; } catch(e){ lastErr = e; }
+  }
+  throw lastErr;
+}
+async function submit(){
+  const btn = document.getElementById("nextBtn"), msg = document.getElementById("sendingMsg");
+  const row = buildRow();
+  if (!flowReady()){ finish(true, row); return; }
+  enqueue(row);                                         // safe copy on the phone first
+  btn.disabled = true; document.getElementById("backBtn").disabled = true;
+  btn.innerHTML = `Sending... <span class="ur">بھیجا جا رہا ہے...</span>`;
+  msg.classList.remove("hidden");
+  try {
+    await sendWithRetry(row, (n, total) => {
+      msg.innerHTML = n === 1 ? "Please wait, do not close this page. / براہِ مہربانی انتظار کریں، صفحہ بند نہ کریں۔"
+                              : `Trying again (${n}/${total})... / دوبارہ کوشش ہو رہی ہے`;
+    });
+    dequeue(row.response_id);
+    finish(false);
+  } catch (e){
+    msg.classList.add("hidden");
+    document.getElementById("failBox").classList.remove("hidden");
+    document.getElementById("failBox").scrollIntoView({behavior:"smooth"});
+    btn.disabled = false; document.getElementById("backBtn").disabled = false; btn.innerHTML = BTN.submit;
+  }
+}
+function finish(testMode, row){
+  document.getElementById("pages").classList.add("hidden");
+  document.getElementById("nav").classList.add("hidden");
+  document.getElementById("failBox").classList.add("hidden");
+  document.getElementById("done").classList.remove("hidden");
+  document.getElementById("bar").style.width = "100%";
+  if (testMode){
+    document.getElementById("doneMsg").textContent = "TEST MODE – nothing was saved. This is the row that would be sent:";
+    const d = document.getElementById("debugOut"); d.classList.remove("hidden"); d.textContent = JSON.stringify(row, null, 2);
+  }
+  window.scrollTo({top:0});
+}
+async function flushQueue(){
+  if (!flowReady()) return 0;
+  let sent = 0;
+  for (const row of readQueue()){
+    try { await sendWithRetry(row); dequeue(row.response_id); sent++; } catch(_) { break; }
+  }
+  return sent;
+}
+document.getElementById("retryBtn").onclick = async () => {
+  const b = document.getElementById("retryBtn"); b.disabled = true; b.innerHTML = `Sending... <span class="ur">بھیجا جا رہا ہے...</span>`;
+  await flushQueue();
+  if (readQueue().length === 0) finish(false);
+  else { b.disabled = false; b.innerHTML = `Try again <span class="ur">دوبارہ بھیجیں</span>`; alert("Still no connection. Please try again in a few minutes.\nابھی بھی رابطہ نہیں ہو سکا۔ چند منٹ بعد دوبارہ کوشش کریں۔"); }
+};
+
+/* ---------- start ---------- */
+PAGES.forEach(p => {
+  const sec = document.createElement("section"); sec.className = "page";
+  sec.innerHTML = `<h2>${esc(p.title[0])}</h2>${urSpan(p.title[1])}` + (p.context ? `<div class="context">${p.context}</div>` : "") + (p.html || "");
+  p.questions.forEach(q => sec.appendChild(buildQuestion(q)));
+  pagesEl.appendChild(sec);
+});
+document.getElementById("nextBtn").onclick = () => {
+  if (cur > 0 && !validatePage(cur)) return;
+  const n = nextVisible(cur);
+  if (n === -1) submit(); else show(n);
+};
+document.getElementById("backBtn").onclick = () => show(prevVisible(cur));
+if (!flowReady()) document.getElementById("testBanner").classList.remove("hidden");
+flushQueue();          // a response that could not be sent last time goes out now, in the background
+show(0);
+</script>
+</body>
+</html>
