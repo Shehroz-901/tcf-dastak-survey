@@ -27,7 +27,7 @@
   .progress>div{height:100%;width:0;background:var(--brand);transition:width .35s ease}
 
   /* ---------- layout ---------- */
-  main{max-width:760px;margin:0 auto;padding:22px 14px 140px}
+  main{max-width:760px;margin:0 auto;padding:22px 14px 300px}
   .page{display:none}
   .page.active{display:block;animation:fade .25s ease}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -67,8 +67,15 @@
   textarea{min-height:96px;resize:vertical}
   input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(13,92,99,.12)}
   input::placeholder,textarea::placeholder{color:#9aa5af}
+  .area-wrap{position:relative}
+  .area-wrap input{scroll-margin-top:90px}
+  .sugg{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.12);z-index:15;overflow:hidden}
+  .sugg-item{padding:11px 14px;font-size:15px;cursor:pointer;border-top:1px solid var(--line-2)}
+  .sugg-item:first-child{border-top:none}
+  .sugg-item:hover,.sugg-item:active{background:var(--brand-soft)}
   .counter{font-size:12.5px;color:var(--muted);margin-top:8px}
   .scale-key{font-size:13px;color:var(--muted);margin:2px 0 4px}
+  .scale-key .ur{margin:2px 0 0;color:var(--muted)}
 
   /* ---------- grids ---------- */
   .gridwrap{overflow-x:auto;margin:10px -6px 0;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line-2)}
@@ -81,6 +88,7 @@
   table.grid.likert{table-layout:fixed}
   table.grid.likert th.stmt-h{width:32%}
   table.grid.likert th.opt-h{vertical-align:top;padding:10px 4px 8px}
+  table.grid.likert th.long{width:22%}
   table.grid.likert .h-en{display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.3}
   table.grid.likert .h-ur{border-top:1px solid var(--line-2);margin-top:5px;padding-top:2px}
   table.grid td{border-top:1px solid var(--line-2);padding:0}
@@ -94,10 +102,23 @@
   table.grid tr.error td{background:var(--err-soft)!important}
   table.grid tr.error td.stmt{color:var(--err)}
   .swipe{display:none;font-size:12px;color:var(--muted);margin-top:8px}
-  @media (max-width:600px){
+  @media (max-width:640px){
     .swipe{display:block}
-    table.grid th.stmt-h,table.grid td.stmt{min-width:140px;max-width:160px;font-size:13px}
-    .q{padding:16px 14px 14px}
+    table.grid{min-width:560px;font-size:13px}
+    table.grid.likert th.stmt-h{width:150px}
+    table.grid.likert th.long{width:130px}
+    table.pp-grid{min-width:500px}
+    table.grid th.stmt-h,table.grid td.stmt{min-width:140px;max-width:150px;font-size:13px;line-height:1.4}
+    table.grid td.stmt .ur{font-size:12px}
+    table.grid th{font-size:11px;min-width:52px}
+    table.grid.likert .h-en{font-size:11px}
+    table.grid th .ur{font-size:11px}
+    table.grid th.grp{font-size:11.5px}
+    table.grid td.c label{min-height:46px}
+    table.grid td.c input{width:20px;height:20px}
+    .q{padding:18px 16px 16px;margin-bottom:16px}
+    .q .label + .ur{margin-top:8px}
+    .opt{padding:10px 12px}
     header h1{font-size:15px}
   }
 
@@ -108,8 +129,8 @@
   table.pgrid.pp thead th.grp{font-size:11.5px;color:var(--brand);border-bottom:1px solid var(--line-2);padding-bottom:4px}
   table.pgrid.pp thead tr.nums th{top:auto;font-size:13px;color:var(--ink-2);padding:6px 0}
   table.pgrid .sep{border-left:1px solid var(--line)}
-  table.pgrid td.pstmt{padding:12px 4px 2px;font-size:14px;font-weight:600;line-height:1.45;color:var(--ink)}
-  table.pgrid td.pstmt .ur{font-weight:400;font-size:13px;color:var(--muted);margin:2px 0 0}
+  table.pgrid td.pstmt{padding:14px 4px 4px;font-size:13.5px;font-weight:600;line-height:1.45;color:var(--ink)}
+  table.pgrid td.pstmt .ur{font-weight:400;font-size:12.5px;color:var(--muted);margin:3px 0 0;line-height:1.9}
   table.pgrid tr.rrow td{border-bottom:1px solid var(--line-2);padding:0}
   table.pgrid tr.alt td{background:#fafbfc}
   table.pgrid td.c label{display:flex;justify-content:center;align-items:center;height:46px;cursor:pointer}
@@ -131,6 +152,126 @@
   table.mini td label{display:flex;justify-content:center;align-items:center;height:46px;cursor:pointer}
   table.mini td input{width:22px;height:22px;margin:0;accent-color:var(--brand);cursor:pointer}
   .prow.error .pstmt{color:var(--err)}
+  .prow.error table.mini{border-color:#e7b4b0}
+  .prow.error table.mini td{background:var(--err-soft)}
+  .scale-key.m{background:#f7f9fa;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:12.5px}
+
+  /* ---------- bottom navigation ---------- */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  nav .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  button{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:9px 22px;cursor:pointer;border:1px solid var(--brand);line-height:1.25;min-width:112px;transition:background .15s, box-shadow .15s}
+  button .ur{display:block;font-size:12px;margin:0;text-align:center;line-height:1.8;font-weight:400;color:inherit;opacity:.85}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-2)}
+  .btn-primary:disabled{opacity:.6;cursor:wait}
+  .btn-ghost{background:#fff;color:var(--brand);border-color:#cdd8dc}
+  .btn-ghost:hover{background:var(--brand-soft)}
+  button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(13,92,99,.2)}
+  .hidden{display:none!important}
+  .sending{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+
+  /* ---------- welcome / done / misc ---------- */
+  .welcome p{margin:0 0 12px;color:var(--ink-2)}
+  .welcome .divider{border:none;border-top:1px solid var(--line);margin:16px 0}
+  .done{text-align:center;padding:56px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .done .tick{width:56px;height:56px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 14px;font-size:28px}
+  .done h2{font-size:22px;font-weight:650;margin:0 0 4px}
+  .done .ur{text-align:center}
+  .done p{color:var(--ink-2)}
+  .banner{background:#fff8e6;border:1px solid #f1d38a;padding:10px 12px;border-radius:10px;margin-bottom:16px;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div class="brand"><div class="mark">TCF</div><h1>Dastak Teacher Survey</h1></div>
+    <div class="h-ur">دستک ٹیچر سروے</div>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+</header>
+
+<main>
+  <div id="testBanner" class="banner hidden">
+    <b>Test mode:</b> FLOW_URL has not been set yet, so responses are not being saved. The data that would be sent is shown at the end of the form.
+  </div>
+  <div id="pages"></div>
+
+  <div id="done" class="done hidden">
+    <div class="tick">✓</div>
+    <h2>Thank you!</h2>
+    <div class="ur">شکریہ! آپ کا جواب محفوظ ہو گیا ہے۔</div>
+    <p id="doneMsg">Your response has been recorded. You can now close this page.</p>
+    <pre id="debugOut" class="hidden" style="text-align:left;white-space:pre-wrap;background:#fff;border:1px solid #ddd;padding:12px;border-radius:8px;font-size:12px"></pre>
+  </div>
+  <div id="failBox" class="q error hidden">
+    <div class="label">Your response could not be sent yet (internet problem).</div>
+    <div class="ur">آپ کا جواب ابھی نہیں بھیجا جا سکا (انٹرنیٹ کا مسئلہ)۔</div>
+    <p>Don't worry, your answers are saved on this phone. Check your internet and press "Try again". You can also close the page and open the same link later; it will be sent automatically.</p>
+    <div class="ur">فکر نہ کریں، آپ کے جواب اس فون میں محفوظ ہیں۔ انٹرنیٹ چیک کریں اور "دوبارہ بھیجیں" دبائیں۔ آپ یہ صفحہ بند کر کے بعد میں یہی لنک دوبارہ کھولیں گے تو جواب خود بخود چلا جائے گا۔</div>
+    <button class="btn-primary" id="retryBtn">Try again <span class="ur">دوبارہ بھیجیں</span></button>
+  </div>
+</main>
+
+<nav id="nav">
+  <div class="inner">
+    <button class="btn-ghost" id="backBtn">← Back <span class="ur">پیچھے</span></button>
+    <button class="btn-primary" id="nextBtn">Start</button>
+  </div>
+  <div id="sendingMsg" class="sending hidden"></div>
+</nav>
+
+<script>
+/* =====================================================================
+   1) SETTINGS: paste your Power Automate HTTP URL here
+   ===================================================================== */
+const FLOW_URL = "https://default0ed7acf9d684444bab7fc579ab1e1f.3f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/e7d07c58656f4a1389b50089f366e609/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=nxwGCKFY-EuumgCPVuaJFCFN7qEjK82CZ2zEpUkWdhk";
+
+/* Dropdown list for "What area is your school/institute in?"
+   Replace with your full list of cities/villages (one per line, in quotes). */
+const AREAS = [
+  "Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Hyderabad", "Peshawar", "Quetta", "Gujranwala", "Sialkot", "Sargodha", "Bahawalpur", "Sukkur", "Larkana", "Sheikhupura", "Rahim Yar Khan", "Jhang", "Dera Ghazi Khan", "Gujrat", "Sahiwal", "Wah Cantt", "Mardan", "Kasur", "Okara", "Mingora", "Nawabshah", "Chiniot", "Kotri", "Kamoke", "Hafizabad", "Sadiqabad", "Mirpur Khas", "Burewala", "Kohat", "Khanewal", "Dera Ismail Khan", "Turbat", "Muzaffargarh", "Abbottabad", "Mandi Bahauddin", "Shikarpur", "Jacobabad", "Jhelum", "Khanpur", "Khairpur", "Khuzdar", "Pakpattan", "Hub", "Daska", "Gojra", "Muridke", "Bahawalnagar", "Samundri", "Tando Adam", "Jaranwala", "Chishtian", "Muzaffarabad", "Attock", "Vehari", "Kot Abdul Malik", "Ferozwala", "Chakwal", "Gujranwala Cantt", "Kamalia", "Ahmedpur East", "Kot Addu", "Wazirabad", "Mansehra", "Layyah", "Mirpur", "Swabi", "Chaman", "Taxila", "Nowshera", "Khushab", "Shahdadkot", "Mianwali", "Jauharabad", "Mian Channu", "Bhakkar", "Haripur", "Charsadda", "Kandhkot", "Dadu", "Thatta", "Badin", "Sanghar", "Umerkot", "Tando Allahyar", "Tando Muhammad Khan", "Matiari", "Jamshoro", "Ghotki", "Kashmore", "Naushahro Feroze", "Mithi", "Sujawal", "Hala", "Moro", "Mehar", "Sehwan", "Gwadar", "Zhob", "Loralai", "Sibi", "Dera Murad Jamali", "Pishin", "Mastung", "Kalat", "Chitral", "Gilgit", "Skardu", "Hunza", "Bannu", "Lakki Marwat", "Karak", "Hangu", "Timergara", "Batkhela", "Dir", "Bagh", "Rawalakot", "Kotli", "Bhimber", "Narowal", "Shakargarh", "Pasrur", "Sambrial", "Lodhran", "Rajanpur", "Jampur", "Toba Tek Singh", "Pattoki", "Chunian", "Renala Khurd", "Depalpur", "Arifwala", "Hasilpur", "Liaquatpur", "Fort Abbas", "Haroonabad", "Murree", "Gujar Khan", "Kahuta", "Talagang", "Pind Dadan Khan", "Sarai Alamgir", "Kharian", "Lalamusa", "Phalia", "Nankana Sahib", "Shahkot", "Sangla Hill", "Tandlianwala", "Chichawatni", "Kabirwala", "Shujabad", "Jalalpur Pirwala", "Taunsa", "Fateh Jang", "Hassan Abdal", "Topi", "Tank", "Thar", "Malir", "Korangi", "Orangi", "Gulshan-e-Iqbal", "Landhi", "Bin Qasim", "Gadap", "Lyari", "Baldia", "Keamari", "Saddar", "Other"
+];
+
+/* =====================================================================
+   2) SURVEY CONTENT  (English is what gets saved; Urdu is for display only)
+   Options are written as ["English", "اردو"]. Course names and the
+   demographic section are English only.
+   ===================================================================== */
+const COURSES = [
+  "Early Childhood Education and Development (ECED): Foundations",
+  "Early Childhood Education and Development (ECED): Pedagogies & Assessment",
+  "Lesson Planning & Delivery",
+  "Soft Skills for Strong Teachers",
+  "Artificial Intelligence for Educators",
+  "Classroom Management",
+  "School Leadership Development (Core) Course",
+  "Inclusive Teaching in Primary Classrooms",
+];
+
+const AGREE4 = [
+  ["Completely Disagree", "بالکل متفق نہیں"],
+  ["Somewhat disagree", "کچھ حد تک متفق نہیں"],
+  ["Somewhat agree", "کچھ حد تک متفق"],
+  ["Completely Agree", "بالکل متفق"],
+];
+const AGREE5 = [...AGREE4, ["I have not taught in a classroom since taking this course", "اس کورس کے بعد سے میں نے کلاس روم میں نہیں پڑھایا"]];
+const FREQ = [["Never","کبھی نہیں"],["Rarely","بہت کم"],["Sometimes","کبھی کبھی"],["Frequently","اکثر"]];
+
+const SELECT_ALL = "Select all options that apply";
+const RATE_PP = "Rate each item for before and after your Dastak course.";
+const KEY_CONF = ["0 = Not at all confident, 3 = Completely confident", "0 = بالکل کانفیڈنٹ نہیں، 3 = مکمل کانفیڈنٹ"];
+
+/* Helpers used in the conditions */
+const ROLE_TEACHER = "School Teacher";
+const ROLE_PRINCIPAL = "School Principal/Coordinator";
+const ROLE_ACADEMY = "Academy/Coaching centre teacher";
+const ROLE_NOT_TEACHING = "Not teaching currently";
+const ROLE_OTHER = "Other";
+const NO_APPLY = ["No, I don't plan to", "Not yet, but I plan to"];
+const NONE_OF_THESE = "None of these";
+
+const screened  = a => a.role === ROLE_PRINCIPAL || a.role === ROLE_NOT_TEACHING;   // survey ends
+const notAcademy = a => a.role !== ROLE_ACADEMY;                                 lor:var(--err)}
   .prow.error table.mini{border-color:#e7b4b0}
   .prow.error table.mini td{background:var(--err-soft)}
   .scale-key.m{background:#f7f9fa;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:12.5px}
