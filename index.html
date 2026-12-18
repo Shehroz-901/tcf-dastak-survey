@@ -31,7 +31,7 @@
   .q .label{font-weight:600;margin-bottom:2px}
   .q .hint{color:var(--muted);font-size:14px;margin:4px 0 6px;font-style:italic}
   .q .hint .ur{font-style:normal;margin:0;font-size:15px}
-  .ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;line-height:2.15;font-size:16px;margin:2px 0 6px}
+  .ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;line-height:2;font-size:14.5px;margin:2px 0 6px}
   .q .label + .ur{color:#24404f;font-weight:600}
   .errmsg{color:var(--err);font-size:14px;margin-top:8px;display:none}
   .errmsg .ur{display:block;font-size:14px;margin:0}
@@ -40,7 +40,7 @@
   .opt:hover{border-color:var(--brand)}
   .opt input{margin-top:5px;accent-color:var(--brand);width:18px;height:18px;flex:none}
   .opt .txt{flex:1;display:flex;flex-direction:column}
-  .opt .txt .ur{margin:0;font-size:15px;color:#34495e;line-height:2}
+  .opt .txt .ur{margin:0;font-size:13.5px;color:#34495e;line-height:1.95}
   .opt.checked{border-color:var(--brand);background:var(--brand-soft)}
   .opt.disabled{opacity:.4;cursor:not-allowed;background:#f3f3f3}
   .opt.disabled:hover{border-color:var(--line)}
@@ -55,12 +55,17 @@
   table.grid{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
   table.pp-grid{min-width:540px}
   table.grid th{font-size:12px;font-weight:600;color:var(--muted);padding:6px 4px;text-align:center;vertical-align:bottom;line-height:1.25;min-width:66px}
-  table.grid th .ur{font-size:13px;text-align:center;line-height:1.9;margin:2px 0 0;font-weight:400;color:var(--ink)}
+  table.grid th .ur{font-size:12px;text-align:center;line-height:1.9;margin:0;font-weight:400;color:var(--ink)}
+  table.grid.likert{table-layout:fixed}
+  table.grid.likert th.opt-h{vertical-align:top;padding:8px 4px 6px}
+  table.grid.likert .h-en{display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:600;color:var(--ink);line-height:1.3}
+  table.grid.likert .h-ur{border-top:1px dashed var(--line);margin-top:4px;padding-top:2px}
   table.grid th.grp{color:var(--brand);font-size:13px;border-bottom:1px solid var(--line)}
   table.grid th.stmt-h,table.grid td.stmt{position:sticky;left:0;background:#fff;z-index:1;text-align:left;min-width:180px;max-width:250px}
+  table.grid.likert th.stmt-h{width:32%}
   table.grid td{border-top:1px solid var(--line);padding:0}
   table.grid td.stmt{padding:8px 8px;font-weight:500}
-  table.grid td.stmt .ur{font-weight:400;font-size:14px;margin:2px 0 0;line-height:2}
+  table.grid td.stmt .ur{font-weight:400;font-size:13px;margin:2px 0 0;line-height:1.95}
   table.grid td.c label{display:flex;justify-content:center;align-items:center;min-height:48px;height:100%;cursor:pointer}
   table.grid td.c input{width:20px;height:20px;accent-color:var(--brand);cursor:pointer}
   table.grid tbody tr:nth-child(even) td{background:#f8fafb}
@@ -167,9 +172,9 @@ const AGREE4 = [
 const AGREE5 = [...AGREE4, ["I have not taught in a classroom since taking this course", "اس کورس کے بعد سے میں نے کلاس روم میں نہیں پڑھایا"]];
 const FREQ = [["Never","کبھی نہیں"],["Rarely","بہت کم"],["Sometimes","کبھی کبھی"],["Frequently","اکثر"]];
 
-const SELECT_ALL = ["Select all options that apply", "جتنے جواب درست ہوں، سب چنیں"];
-const RATE_PP = ["Rate each item for before and after your Dastak course.", "ہر بات کے لیے دستک کورس سے پہلے اور بعد کی ریٹنگ دیں۔"];
-const KEY_CONF = ["0 = Not at all confident, 3 = Completely confident", "0 = بالکل کانفیڈنٹ نہیں، 3 = مکمل کانفیڈنٹ"];
+const SELECT_ALL = "Select all options that apply";
+const RATE_PP = "Rate each item for before and after your Dastak course.";
+const KEY_CONF = "0 = Not at all confident, 3 = Completely confident";
 
 /* Helpers used in the conditions */
 const ROLE_TEACHER = "School Teacher";
@@ -203,22 +208,22 @@ const PAGES = [
 
   /* ---------------- Demographic Information (English only) ---------------- */
   { id:"demo", title:["Demographic Information"], questions:[
-    { id:"name", type:"text", label:"Name" },
-    { id:"role", type:"radio", label:"What describes you best?",
+    { id:"name", type:"text", label:"Name", ur:"نام" },
+    { id:"role", type:"radio", label:"What describes you best?", ur:"ان میں سے کون سا آپ کے بارے میں سب سے درست ہے؟",
       options:[ROLE_TEACHER, ROLE_PRINCIPAL, ROLE_ACADEMY, ROLE_NOT_TEACHING, {v:ROLE_OTHER, label:"Other (Please specify)", other:true}] },
-    { id:"fee", type:"radio", label:"How much is the monthly fee at your school?",
+    { id:"fee", type:"radio", label:"How much is the monthly fee at your school?", ur:"آپ کے اسکول کی ماہانہ فیس کتنی ہے؟",
       options:["Less than Rs. 3000","Less than Rs. 5000","More than Rs. 5000"],
       showIf: a => a.role === ROLE_TEACHER || a.role === ROLE_OTHER },
-    { id:"years", type:"radio", label:"How many years have you been teaching? (overall)",
+    { id:"years", type:"radio", label:"How many years have you been teaching? (overall)", ur:"آپ کتنے سال سے پڑھا رہے ہیں؟ (کل ملا کر)",
       options:["Less than 1 year","1-5 years","More than 5 years"],
       showIf: a => !screened(a) },
-    { id:"classes", type:"checkbox", label:"Which classes do you teach?", hint:"Select all options that apply",
+    { id:"classes", type:"checkbox", label:"Which classes do you teach?", ur:"آپ کون سی کلاسز پڑھاتے ہیں؟", hint:"Select all options that apply",
       options:["Kindergarten","Grades 1-5","Grades 6-8","Grades 9-10","Grades 11-12"],
       showIf: a => !screened(a) },
-    { id:"class_size", type:"radio", label:"On average, how many students are there in each class you teach?",
+    { id:"class_size", type:"radio", label:"On average, how many students are there in each class you teach?", ur:"آپ کی ہر کلاس میں عام طور پر کتنے بچے ہوتے ہیں؟",
       options:["Under 20 students","20-35 students","More than 35"],
       showIf: a => !screened(a) },
-    { id:"area", type:"area", label:"What area is your school/institute in?", hint:"Start typing and choose from the list",
+    { id:"area", type:"text", label:"What city/area is your school/institute in?", ur:"آپ کا اسکول / ادارہ کس شہر / علاقے میں ہے؟",
       showIf: a => !screened(a) },
   ]},
 
@@ -318,7 +323,7 @@ const PAGES = [
     { id:"q12", type:"checkbox", max:3,
       label:"12. Which of these, if any, have made it difficult for you to apply what you learned in your classroom?",
       ur:"ان میں سے کن چیزوں کی وجہ سے سیکھی ہوئی باتیں اپنی کلاس میں استعمال کرنا مشکل ہوا؟",
-      hint:["Select up to 3", "زیادہ سے زیادہ 3 جواب چنیں"],
+      hint:"Select up to 3",
       options:[
         ["I was not sure how to lead an activity in my class","مجھے یقین نہیں تھا کہ کلاس میں ایکٹیویٹی کیسے کروانی ہے"],
         ["I have too much work at school, or pressure to finish the syllabus/prepare for exams","اسکول میں کام بہت زیادہ ہے، یا سلیبس ختم کرنے / امتحانوں کی تیاری کا دباؤ ہے"],
@@ -384,7 +389,7 @@ const PAGES = [
     { id:"q21", type:"prepost", showIf: applied,
       label:"21. How often do your students do each of the following in your classroom?",
       ur:"آپ کی کلاس میں بچے یہ کام کتنی بار کرتے ہیں؟",
-      hint:RATE_PP, key:["0 = Never and 3 = Very often","0 = کبھی نہیں، 3 = بہت زیادہ"],
+      hint:RATE_PP, key:"0 = Never and 3 = Very often",
       rows:[
         ["q21_1","21.1 Students take part more in lessons","بچے سبق میں زیادہ حصہ لیتے ہیں"],
         ["q21_2","21.2 Students pay attention for longer during lessons","بچے سبق کے دوران زیادہ دیر تک توجہ دیتے ہیں"],
@@ -395,7 +400,7 @@ const PAGES = [
       ]},
     { id:"q22", type:"radio", label:"22. Thinking about your Dastak experience, what has been the most important change for you as a teacher?",
       ur:"دستک کے تجربے کے بارے میں سوچیں، ایک ٹیچر کے طور پر آپ میں سب سے اہم تبدیلی کیا آئی ہے؟",
-      hint:["Please select one","صرف ایک جواب چنیں"],
+      hint:"Please select one",
       options:[
         ["I feel less alone with the challenges I face as a teacher","ٹیچر کے طور پر اپنی مشکلات میں اب میں خود کو کم اکیلا محسوس کرتی / کرتا ہوں"],
         ["I enjoy working and learning with other staff more","مجھے دوسرے اسٹاف کے ساتھ کام کرنے اور سیکھنے میں زیادہ مزہ آتا ہے"],
@@ -487,7 +492,7 @@ function fillBody(q, body){
       body.appendChild(lab);
       if (o.other){
         const other = document.createElement("input"); other.type = "text"; other.className = "other-input";
-        other.placeholder = "Please specify / وضاحت کریں"; other.value = A[q.id + "_other"] || "";
+        other.placeholder = "Please specify"; other.value = A[q.id + "_other"] || "";
         other.oninput = () => { A[q.id + "_other"] = other.value; clearErr(q.id); };
         body.appendChild(other);
       }
@@ -516,7 +521,8 @@ function fillBody(q, body){
     if (q.type === "likert"){
       const opts = q.options.map(norm);
       cols = opts.map(o => ["", o.v]);
-      t.innerHTML = `<thead><tr><th class="stmt-h"></th>${opts.map(o => `<th>${esc(o.v)}${urSpan(o.ur)}</th>`).join("")}</tr></thead>`;
+      t.classList.add("likert");
+      t.innerHTML = `<thead><tr><th class="stmt-h"></th>${opts.map(o => `<th class="opt-h"><div class="h-en">${esc(o.v)}</div>${o.ur ? `<div class="h-ur">${urSpan(o.ur)}</div>` : ""}</th>`).join("")}</tr></thead>`;
     } else {
       cols = [0,1,2,3].map(v => ["_before", v]).concat([0,1,2,3].map(v => ["_after", v]));
       t.innerHTML = `<thead><tr><th class="stmt-h" rowspan="2"></th>
@@ -544,7 +550,7 @@ function fillBody(q, body){
     });
     t.appendChild(tb); wrap.appendChild(t);
     const sw = document.createElement("div"); sw.className = "swipe";
-    sw.innerHTML = `← Swipe the table left/right to see all options → <div class="ur">← سارے جواب دیکھنے کے لیے ٹیبل کو دائیں بائیں کھسکائیں →</div>`;
+    sw.textContent = "← Swipe the table left/right to see all options →";
     body.append(sw, wrap);
   }
 }
@@ -610,10 +616,18 @@ function updateNav(){
 const nextVisible = from => { for (let i = from + 1; i < PAGES.length; i++) if (visiblePage(i)) return i; return -1; };
 const prevVisible = from => { for (let i = from - 1; i >= 0; i--) if (visiblePage(i)) return i; return 0; };
 
+function alignHeaders(){
+  document.querySelectorAll(".page.active table.likert").forEach(t => {
+    const en = [...t.querySelectorAll(".h-en")]; en.forEach(e => e.style.minHeight = "");
+    const h = Math.max(...en.map(e => e.offsetHeight)); en.forEach(e => e.style.minHeight = h + "px");
+  });
+}
+window.addEventListener("resize", alignHeaders);
 function show(pi){
   cur = pi;
   document.querySelectorAll(".page").forEach((p, i) => p.classList.toggle("active", i === pi));
   refresh();
+  alignHeaders();
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
@@ -649,21 +663,21 @@ function validatePage(pi){
 const RESPONSE_ID = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
 function buildRow(){
   const row = {
-    response_id: RESPONSE_ID,                 // same id on every retry -> duplicates can be removed later
+    response_id: RESPONSE_ID,                 // technical: used by Power Automate (Title) and to remove duplicates
     submitted_at: new Date().toISOString(),
     status: screened(A) ? "screened_out" : "complete",
-    most_recent_course: screened(A) ? "" : recent(A),
+    "Most recent Dastak course": screened(A) ? "" : recent(A),
   };
   PAGES.forEach((p, pi) => p.questions.forEach(q => {
     if (q.type === "info") return;
     const vis = visibleQ(q, pi);
     const val = k => vis && A[k] !== undefined ? A[k] : "";
-    if (q.type === "likert") q.rows.forEach(([rid]) => row[rid] = val(rid));
-    else if (q.type === "prepost") q.rows.forEach(([rid]) => { row[rid + "_before"] = val(rid + "_before"); row[rid + "_after"] = val(rid + "_after"); });
+    if (q.type === "likert") q.rows.forEach(([rid, text]) => row[text] = val(rid));
+    else if (q.type === "prepost") q.rows.forEach(([rid, text]) => { row[text + " [Before]"] = val(rid + "_before"); row[text + " [After]"] = val(rid + "_after"); });
     else {
       const v = val(q.id);
-      row[q.id] = Array.isArray(v) ? v.join("; ") : v;
-      if (!q.dynamicOptions && (q.options || []).map(norm).some(o => o.other)) row[q.id + "_other"] = val(q.id + "_other");
+      row[q.label] = Array.isArray(v) ? v.join("; ") : v;
+      if (!q.dynamicOptions && (q.options || []).map(norm).some(o => o.other)) row[q.label + " [Other - please specify]"] = val(q.id + "_other");
     }
   }));
   return row;
