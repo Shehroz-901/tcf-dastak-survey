@@ -645,7 +645,7 @@ function syncChoice(q, body){
     const checked = sel.includes(o.v);
     inp.checked = checked;
     let disabled = false;
-    if (exclusiveOn && !o.exclusive) disabled = true;           // "Nothing / Never / Not yet" ticked -> lock the rest
+    if (exclusiveOn && !checked) disabled = true;               // an exclusive option is ticked -> lock every other option
     if (atMax && !checked) disabled = true;                      // max reached -> lock unticked ones
     inp.disabled = disabled;
     lab.classList.toggle("checked", checked);
