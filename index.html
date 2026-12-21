@@ -259,7 +259,7 @@ const PAGES = [
 
   /* ---------------- Demographic Information (English only) ---------------- */
   { id:"demo", title:["Demographic Information"], questions:[
-    { id:"name", type:"text", label:"Name" },
+    { id:"name", type:"text", label:"Full name" },
     { id:"role", type:"radio", label:"What describes you best?",
       options:[ROLE_TEACHER, ROLE_PRINCIPAL, ROLE_ACADEMY, ROLE_NOT_TEACHING, {v:ROLE_OTHER, label:"Other (Please specify)", other:true}] },
     { id:"fee", type:"radio", label:"How much is the monthly fee at your school?",
@@ -269,7 +269,7 @@ const PAGES = [
       options:["Less than 1 year","1-5 years","More than 5 years"],
       showIf: a => !screened(a) },
     { id:"classes", type:"checkbox", label:"Which classes do you teach?", hint:"Select all options that apply",
-      options:["Kindergarten","Grades 1-5","Grades 6-8","Grades 9-10","Grades 11-12"],
+      options:["Kindergarten","Grades 1-5","Grades 6-8","Grades 9-10","Grades 11-12",{v:"Other", label:"Other (please specify)", other:true}],
       showIf: a => !screened(a) },
     { id:"class_size", type:"radio", label:"On average, how many students are there in each class you teach?",
       options:["Under 20 students","20-35 students","More than 35"],
@@ -286,6 +286,10 @@ const PAGES = [
       ur:"ان میں سے کون سا کورس آپ نے سب سے آخر میں مکمل کیا؟",
       dynamicOptions: a => courses(a),                       // only the courses ticked in Q1
       showIf: a => courses(a).length > 1 },
+    { id:"q1_2", type:"radio", label:"1.2 When did you complete {course}?", col:"1.2 When did you complete this course?",
+      ur:"آپ نے یہ کورس کب مکمل کیا؟",
+      options:[["Less than 1 year ago","ایک سال سے کم عرصہ پہلے"],["1–2 years ago","1 سے 2 سال پہلے"],["More than 2 years ago","2 سال سے زیادہ عرصہ پہلے"]],
+      showIf: a => recent(a) !== "" },
     { id:"ctx_enrol", type:"info", html: `For the questions below, think about the most recent Dastak course you completed: <b data-recent></b>
       <div class="ur">نیچے دیے گئے سوالوں کے لیے دستک کے اُس کورس کے بارے میں سوچیں جو آپ نے سب سے آخر میں مکمل کیا۔</div>`,
       showIf: a => recent(a) !== "" },
@@ -309,7 +313,7 @@ const PAGES = [
   ]},
 
   /* ---------------- Application/Uptake ---------------- */
-  { id:"apply", title:["Application/Uptake","سیکھی ہوئی باتوں کا استعمال"], context:CONTEXT, questions:[
+  { id:"apply", title:["Application/Uptake","سیکھی ہوئی ایکٹیویٹیز کا استعمال"], context:CONTEXT, questions:[
     { id:"q6", type:"radio", label:"6. Since finishing this course, have you tried any of the ideas or methods you learnt in your classroom?",
       ur:"کورس ختم کرنے کے بعد، کیا آپ نے کورس میں سیکھا ہوا کوئی آئیڈیا یا طریقہ اپنی کلاس میں آزمایا ہے؟",
       options:[[NO_APPLY[0],"نہیں، اور ارادہ بھی نہیں"],[NO_APPLY[1],"ابھی نہیں، لیکن ارادہ ہے"],["Yes, sometimes","ہاں، کبھی کبھی"],["Yes, regularly","ہاں، باقاعدگی سے"]] },
@@ -328,20 +332,20 @@ const PAGES = [
       label:"8. To what extent do you agree or disagree with the following statements about the Dastak course you most recently completed?",
       ur:"آپ نے دستک کا جو کورس سب سے آخر میں مکمل کیا، اس کے بارے میں نیچے دی گئی باتوں سے آپ کس حد تک متفق ہیں؟",
       options: AGREE5, rows:[
-        ["q8_1","8.1 In my course, I felt comfortable asking questions or making mistakes.","کورس میں مجھے سوال پوچھنے یا غلطی کرنے میں کوئی جھجک محسوس نہیں ہوئی۔"],
-        ["q8_2","8.2 The course assignments helped me apply what I learned in my classroom.","کورس کی اسائنمنٹس سے مجھے سیکھی ہوئی باتیں اپنی کلاس میں استعمال کرنے میں مدد ملی۔"],
-        ["q8_3","8.3 The handouts provided in this course helped me apply what I learned in my classroom.","کورس میں دیے گئے ہینڈ آؤٹس سے مجھے سیکھی ہوئی باتیں اپنی کلاس میں استعمال کرنے میں مدد ملی۔"],
+        ["q8_1","8.1 In my course, I felt comfortable asking questions or making mistakes.","کورس میں مجھے سوال پوچھنے یا غلطی کرنے میں کوئی جھجک محسوس نہیں ہوئی۔", {noLast:true}],
+        ["q8_2","8.2 The course assignments helped me apply what I learned in my classroom.","کورس کی اسائنمنٹس سے مجھے سیکھی ہوئی ایکٹیویٹیز اپنی کلاس میں استعمال کرنے میں مدد ملی۔"],
+        ["q8_3","8.3 The handouts provided in this course helped me apply what I learned in my classroom.","کورس میں دیے گئے ہینڈ آؤٹس سے مجھے سیکھی ہوئی ایکٹیویٹیز اپنی کلاس میں استعمال کرنے میں مدد ملی۔"],
       ]},
   ]},
 
   /* ---------------- Change in teacher confidence ---------------- */
-  { id:"confidence", title:["Change in teacher confidence","ٹیچر کے کانفیڈنس میں تبدیلی"], questions:[
+  { id:"confidence", title:["Change in teacher confidence","ٹیچر کے کانفیڈنس میں تبدیلی"], context:CONTEXT, questions:[
     { id:"q9", type:"prepost", showIf: applied,
       label:"9. Since participating in Dastak, to what extent are you confident in your ability to do each of the following in your classroom?",
       ur:"دستک میں حصہ لینے کے بعد، آپ اپنی کلاس میں یہ کام کرنے کے بارے میں کتنا کانفیڈنٹ ہیں؟",
       hint:RATE_PP, key:KEY_CONF,
       rows:[
-        ["q9_1","9.1 Use questioning techniques that push students to think critically","ایسے سوال پوچھنا جن سے بچے گہرائی سے سوچیں"],
+        ["q9_1","9.1 Use questioning techniques that push students to think critically","سوال کرنے کی ایسی تکنیکیں استعمال کرنا جو طلبہ کو تنقیدی انداز میں سوچنے کی ترغیب دیں۔"],
         ["q9_2","9.2 Adapt your teaching when students don't understand","جب بچوں کو سمجھ نہ آئے تو پڑھانے کا طریقہ بدلنا"],
         ["q9_3","9.3 Keep students engaged during a lesson","سبق کے دوران بچوں کی دلچسپی قائم رکھنا"],
       ]},
@@ -359,7 +363,7 @@ const PAGES = [
   ]},
 
   /* ---------------- Barriers/Enablers ---------------- */
-  { id:"barriers", title:["Barriers/Enablers","مشکلات اور مدد"], questions:[
+  { id:"barriers", title:["Barriers/Enablers","مشکلات اور مدد"], context:CONTEXT, questions:[
     { id:"q11", type:"likert", showIf: a => applied(a) && notAcademy(a),
       label:"11. Thinking about the school where you taught when you took your Dastak course(s), to what extent do you agree or disagree with the following statements?",
       ur:"دستک کورس کے وقت آپ جس اسکول میں پڑھا رہے تھے، اس کے بارے میں سوچیں۔ نیچے دی گئی باتوں سے آپ کس حد تک متفق ہیں؟",
@@ -373,10 +377,10 @@ const PAGES = [
       ]},
     { id:"q12", type:"checkbox", max:3,
       label:"12. Which of these, if any, have made it difficult for you to apply what you learned in your classroom?",
-      ur:"ان میں سے کن چیزوں کی وجہ سے سیکھی ہوئی باتیں اپنی کلاس میں استعمال کرنا مشکل ہوا؟",
+      ur:"درج ذیل میں سے کن عوامل نے، اگر کسی نے، آپ کے لیے کورس میں سیکھی گئی ایکٹیویٹیز پر کلاس روم میں عمل کرنا مشکل بنایا؟",
       hint:"Select up to 3",
       options:[
-        ["I was not sure how to lead an activity in my class","مجھے یقین نہیں تھا کہ کلاس میں ایکٹیویٹی کیسے کروانی ہے"],
+        ["I was not sure how to lead an activity in my class","مجھے سمجھ نہیں آ رہا تھا کہ کلاس میں ایکٹیویٹی کیسے کروانی ہے"],
         ["I have too much work at school, or pressure to finish the syllabus/prepare for exams","اسکول میں کام بہت زیادہ ہے، یا سلیبس ختم کرنے / امتحانوں کی تیاری کا دباؤ ہے"],
         ["I don't have a phone, internet or other technology","میرے پاس فون، انٹرنیٹ یا کوئی اور ٹیکنالوجی نہیں ہے"],
         ["My students' behaviour makes new activities hard to manage","بچوں کے رویے کی وجہ سے نئی ایکٹیویٹیز سنبھالنا مشکل ہوتا ہے"],
@@ -385,11 +389,12 @@ const PAGES = [
         ["Parents are not supportive (or parents don't support new methods)","والدین ساتھ نہیں دیتے (یا نئے طریقوں کو سپورٹ نہیں کرتے)"],
         ["Dastak course content not relevant to my classroom","دستک کورس کا کانٹینٹ میری کلاس کے لیے کارآمد نہیں تھا"],
         {v:"Nothing has made it harder", ur:"کسی چیز سے مشکل نہیں ہوئی", exclusive:true},
+        {v:"I completed my course recently", ur:"میں نے حال ہی میں کورس مکمل کیا ہے", exclusive:true},
         {v:"Other", label:"Other (please write)", ur:"کوئی اور (لکھیں)", other:true},
       ]},
     { id:"q13", type:"checkbox", showIf: applied,
       label:"13. Which of these, if any, have made it easier for you to apply what you learned in your classroom?",
-      ur:"ان میں سے کن چیزوں سے سیکھی ہوئی باتیں اپنی کلاس میں استعمال کرنا آسان ہوا؟",
+      ur:"درج ذیل میں سے کن عوامل نے، اگر کسی نے، آپ کے لیے کورس میں سیکھی گئی ایکٹیویٹیز پر کلاس روم میں عمل کرنا آسان بنایا؟",
       hint:SELECT_ALL,
       options:[
         ["Handouts from Dastak course","دستک کورس کے ہینڈ آؤٹس"],
@@ -404,7 +409,7 @@ const PAGES = [
   ]},
 
   /* ---------------- Support and Community after Dastak ---------------- */
-  { id:"community", title:["Support and Community after Dastak (WhatsApp Community)","دستک کے بعد سپورٹ اور کمیونٹی (واٹس ایپ کمیونٹی)"], questions:[
+  { id:"community", title:["Support and Community after Dastak (WhatsApp Community)","دستک کے بعد سپورٹ اور کمیونٹی (واٹس ایپ کمیونٹی)"], context:CONTEXT, questions:[
     { id:"q14", type:"radio",
       label:"14. Are you part of the Dastak graduates' WhatsApp group “Seekho aur Sikhao - Dastak Learning Community”?",
       ur:"کیا آپ دستک گریجویٹس کے واٹس ایپ گروپ “سیکھو اور سکھاؤ - دستک لرننگ کمیونٹی” کا حصہ ہیں؟",
@@ -414,8 +419,8 @@ const PAGES = [
       label:"15. To what extent do you agree or disagree with the following statements about the Dastak WhatsApp group, “Seekho aur Sikhao - Dastak Learning Community”?",
       ur:"دستک کے واٹس ایپ گروپ “سیکھو اور سکھاؤ - دستک لرننگ کمیونٹی” کے بارے میں نیچے دی گئی باتوں سے آپ کس حد تک متفق ہیں؟",
       options: AGREE4, rows:[
-        ["q15_1","15.1 The WhatsApp group for this course helped me keep using what I learned.","اس کورس کے واٹس ایپ گروپ سے مجھے سیکھی ہوئی باتیں استعمال کرتے رہنے میں مدد ملی۔"],
-        ["q15_2","15.2 Talking with other teachers from the course helped me keep using what I learned.","کورس کے دوسرے ٹیچرز سے بات کر کے مجھے سیکھی ہوئی باتیں استعمال کرتے رہنے میں مدد ملی۔"],
+        ["q15_1","15.1 The WhatsApp group for this course helped me keep using what I learned.","اس کورس کے واٹس ایپ گروپ سے مجھے سیکھی ہوئی ایکٹیویٹیز استعمال کرتے رہنے میں مدد ملی۔"],
+        ["q15_2","15.2 Talking with other teachers from the course helped me keep using what I learned.","کورس کے دوسرے ٹیچرز سے بات کر کے مجھے سیکھی ہوئی ایکٹیویٹیز استعمال کرتے رہنے میں مدد ملی۔"],
         ["q15_3","15.3 Teachers from the course gave me ideas I have used in my classroom.","کورس کے ٹیچرز نے مجھے ایسے آئیڈیاز دیے جو میں نے اپنی کلاس میں استعمال کیے۔"],
       ]},
     { id:"q16", type:"checkbox", label:"16. Have you shared what you learned with your colleagues?",
@@ -432,22 +437,22 @@ const PAGES = [
       label:"20. If you were stuck using a new idea or method, who did you ask for support?",
       ur:"اگر کوئی نیا آئیڈیا یا طریقہ استعمال کرتے ہوئے آپ کو مشکل پیش آئی، تو آپ نے کس سے سپورٹ لی؟", hint:SELECT_ALL,
       options:[["Mentor","مینٹور"],["Other course participants","کورس کے دوسرے پارٹیسپنٹس"],["Colleagues","کولیگز"],["School leader","اسکول لیڈر"],
-               ["AI","اے آئی (AI)"],{v:"Nobody", ur:"کسی سے نہیں", exclusive:true},{v:"Other", ur:"کوئی اور (لکھیں)", other:true}] },
+               ["AI","اے آئی (AI)"],{v:"Nobody", ur:"کسی سے نہیں", exclusive:true},{v:"I did not get stuck", ur:"مجھے کوئی مشکل پیش نہیں آئی", exclusive:true},{v:"Other", ur:"کوئی اور (لکھیں)", other:true}] },
   ]},
 
   /* ---------------- Perceived Change in Students ---------------- */
-  { id:"students", title:["Perceived Change in Students","بچوں میں نظر آنے والی تبدیلی"], questions:[
+  { id:"students", title:["Perceived Change in Students","بچوں میں نظر آنے والی تبدیلی"], context:CONTEXT, questions:[
     { id:"q21", type:"prepost", showIf: applied,
       label:"21. How often do your students do each of the following in your classroom?",
       ur:"آپ کی کلاس میں بچے یہ کام کتنی بار کرتے ہیں؟",
       hint:RATE_PP, key:"0 = Never and 3 = Very often",
       rows:[
-        ["q21_1","21.1 Students take part more in lessons","بچے سبق میں زیادہ حصہ لیتے ہیں"],
-        ["q21_2","21.2 Students pay attention for longer during lessons","بچے سبق کے دوران زیادہ دیر تک توجہ دیتے ہیں"],
-        ["q21_3","21.3 Students ask more questions in class","بچے کلاس میں زیادہ سوال پوچھتے ہیں"],
+        ["q21_1","21.1 Students participate in lessons","بچے سبق میں حصہ لیتے ہیں"],
+        ["q21_2","21.2 Students pay attention during lessons","بچے سبق کے دوران توجہ دیتے ہیں"],
+        ["q21_3","21.3 Students ask questions in class","بچے کلاس میں سوال پوچھتے ہیں"],
         ["q21_4","21.4 Students explain their thinking or give reasons for their answers","بچے اپنی سوچ سمجھاتے ہیں یا اپنے جواب کی وجہ بتاتے ہیں"],
-        ["q21_5","21.5 Students complete set tasks more often","بچے دیا گیا کام زیادہ مکمل کرتے ہیں"],
-        ["q21_6","21.6 Students help or work with other students more","بچے دوسرے بچوں کی زیادہ مدد کرتے ہیں یا مل کر کام کرتے ہیں"],
+        ["q21_5","21.5 Students complete set tasks","بچے دیا گیا کام مکمل کرتے ہیں"],
+        ["q21_6","21.6 Students help or work with other students","بچے دوسرے بچوں کی مدد کرتے ہیں یا مل کر کام کرتے ہیں"],
       ]},
     { id:"q22", type:"radio", label:"22. Thinking about your Dastak experience, what has been the most important change for you as a teacher?",
       ur:"دستک کے تجربے کے بارے میں سوچیں، ایک ٹیچر کے طور پر آپ میں سب سے اہم تبدیلی کیا آئی ہے؟",
@@ -458,7 +463,7 @@ const PAGES = [
         ["I am more motivated to keep improving my teaching","میں اپنی ٹیچنگ کو بہتر بناتے رہنے کے لیے زیادہ موٹیویٹڈ ہوں"],
         ["I feel more confident in speaking up among colleagues and school leaders","کولیگز اور اسکول لیڈرز کے سامنے بات کرنے میں زیادہ کانفیڈنٹ محسوس کرتی / کرتا ہوں"],
         ["I feel prouder to be a teacher/teaching professional","مجھے ٹیچر / ٹیچنگ پروفیشنل ہونے پر زیادہ فخر ہے"],
-        ["Using what I learnt has made me better at my work","سیکھی ہوئی باتیں استعمال کرنے سے میرا کام بہتر ہو گیا ہے"],
+        ["Using what I learnt has made me better at my work","سیکھی ہوئی ایکٹیویٹیز استعمال کرنے سے میرا کام بہتر ہو گیا ہے"],
         [NONE_OF_THESE,"ان میں سے کوئی نہیں"],
         {v:"Other", label:"Other (please specify)", ur:"کوئی اور (وضاحت کریں)", other:true},
       ]},
@@ -501,7 +506,7 @@ function buildQuestion(q){
   box.className = q.type === "info" ? "context" : "q";
   box.dataset.qid = q.id;
   if (q.type === "info"){ box.innerHTML = q.html; return box; }
-  let h = `<div class="label">${esc(q.label)}</div>${urSpan(q.ur)}`;
+  let h = `<div class="label">${esc(q.label).replace("{course}", "<b data-recent></b>")}</div>${urSpan(q.ur)}`;
   if (q.hint) h += `<div class="hint">${bi(q.hint)}</div>`;
   box.innerHTML = h;
   const body = document.createElement("div");
@@ -600,12 +605,13 @@ function fillBody(q, body){
         <tr>${[0,1,2,3].map(v => `<th>${v}</th>`).join("")}${[0,1,2,3].map((v,i) => `<th class="${i===0?"sep":""}">${v}</th>`).join("")}</tr></thead>`;
     }
     const tb = document.createElement("tbody");
-    q.rows.forEach(([rid, text, ur]) => {
+    q.rows.forEach(([rid, text, ur, rowOpt]) => {
       const tr = document.createElement("tr"); tr.className = "row"; tr.dataset.rid = rid;
       const st = document.createElement("td"); st.className = "stmt"; st.innerHTML = esc(text) + urSpan(ur); tr.appendChild(st);
       cols.forEach(([suf, v], ci) => {
         const key = rid + suf;
         const td = document.createElement("td"); td.className = "c" + (q.type === "prepost" && ci === 4 ? " sep" : "");
+        if (rowOpt && rowOpt.noLast && ci === cols.length - 1){ tr.appendChild(td); return; }   // this statement has no last option
         const lab = document.createElement("label");
         const inp = document.createElement("input"); inp.type = "radio"; inp.name = key; inp.checked = A[key] === v;
         inp.onchange = () => {
@@ -750,8 +756,9 @@ function buildRow(){
     else if (q.type === "prepost") q.rows.forEach(([rid, text]) => { row[text + " [Before]"] = val(rid + "_before"); row[text + " [After]"] = val(rid + "_after"); });
     else {
       const v = val(q.id);
-      row[q.label] = Array.isArray(v) ? v.join("; ") : v;
-      if (!q.dynamicOptions && (q.options || []).map(norm).some(o => o.other)) row[q.label + " [Other - please specify]"] = val(q.id + "_other");
+      const col = q.col || q.label;
+      row[col] = Array.isArray(v) ? v.join("; ") : v;
+      if (!q.dynamicOptions && (q.options || []).map(norm).some(o => o.other)) row[col + " [Other - please specify]"] = val(q.id + "_other");
     }
   }));
   return row;
