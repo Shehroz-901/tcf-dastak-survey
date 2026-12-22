@@ -263,7 +263,7 @@ const PAGES = [
     { id:"role", type:"radio", label:"What describes you best?",
       options:[ROLE_TEACHER, ROLE_PRINCIPAL, ROLE_ACADEMY, ROLE_NOT_TEACHING, {v:ROLE_OTHER, label:"Other (Please specify)", other:true}] },
     { id:"fee", type:"radio", label:"How much is the monthly fee at your school?",
-      options:["Less than Rs. 3000","Less than Rs. 5000","More than Rs. 5000"],
+      options:["Less than Rs. 3000","Rs. 3000 to Rs. 5000","More than Rs. 5000"],
       showIf: a => a.role === ROLE_TEACHER || a.role === ROLE_OTHER },
     { id:"years", type:"radio", label:"How many years have you been teaching? (overall)",
       options:["Less than 1 year","1-5 years","More than 5 years"],
@@ -472,6 +472,12 @@ const PAGES = [
       ur:"کیا آپ اس تبدیلی یا اس سے جڑے کسی تجربے کے بارے میں مزید بتانا چاہیں گے؟ (ضروری نہیں)" },
     { id:"q24", type:"textarea", optional:true, label:"24. Do you have any recommendations on how to improve the Dastak program? (Optional)",
       ur:"دستک پروگرام کو بہتر بنانے کے لیے کیا آپ کے پاس کوئی مشورہ ہے؟ (ضروری نہیں)" },
+    { id:"q25", type:"radio", label:"25. Would you be willing to take part in an interview about your Dastak experience?",
+      ur:"کیا آپ دستک کے اپنے تجربے کے بارے میں ایک انٹرویو میں حصہ لینا چاہیں گے؟",
+      options:[["Yes","ہاں"],["No","نہیں"]] },
+    { id:"q25_1", type:"phone", label:"25.1 Please share a phone number where we can contact you.",
+      ur:"براہِ مہربانی اپنا فون نمبر لکھیں جس پر ہم آپ سے رابطہ کر سکیں۔",
+      showIf: a => a.q25 === "Yes" },
   ]},
 ];
 
@@ -522,10 +528,11 @@ function buildQuestion(q){
 
 function fillBody(q, body){
   body.innerHTML = "";
-  if (q.type === "text" || q.type === "textarea" || q.type === "area"){
+  if (q.type === "text" || q.type === "textarea" || q.type === "area" || q.type === "phone"){
     const i = document.createElement(q.type === "textarea" ? "textarea" : "input");
     if (q.type !== "textarea") i.type = "text";
     i.value = A[q.id] || "";
+    if (q.type === "phone"){ i.inputMode = "tel"; i.autocomplete = "tel"; i.placeholder = "0300 1234567"; i.maxLength = 16; }
     if (q.type === "area"){
       i.autocomplete = "off"; i.placeholder = "Type your city or area"; i.setAttribute("autocapitalize","words");
       const box = document.createElement("div"); box.className = "sugg hidden";
@@ -718,11 +725,16 @@ function answered(q){
   const otherOk = () => { const oth = getOpts(q).find(o => o.other); return !(oth && [].concat(v).includes(oth.v) && !(A[q.id + "_other"] || "").trim()); };
   switch (q.type){
     case "text": case "textarea": case "area": return !!(v && String(v).trim());
+    case "phone": return validPhone(v);
     case "radio": return !!v && otherOk();
     case "checkbox": return !!(v && v.length) && otherOk();
     case "likert": case "prepost": return q.rows.every(([rid]) => rowDone(q, rid));
   }
   return true;
+}
+function validPhone(v){
+  const d = String(v || "").replace(/[\s\-()]/g, "");
+  return /^(03\d{9}|\+923\d{9}|00923\d{9}|923\d{9})$/.test(d);
 }
 function validatePage(pi){
   let first = null;
@@ -731,6 +743,12 @@ function validatePage(pi){
     const el = document.querySelector(`[data-qid="${q.id}"]`);
     const ok = answered(q);
     el.classList.toggle("error", !ok);
+    if (q.type === "phone"){
+      const em = el.querySelector(".errmsg");
+      em.innerHTML = (A[q.id] || "").trim()
+        ? `Please enter a valid mobile number, e.g. 0300 1234567 <div class="ur">براہِ مہربانی درست موبائل نمبر لکھیں، جیسے 0300 1234567</div>`
+        : `Please answer this question. <div class="ur">براہِ مہربانی اس سوال کا جواب دیں۔</div>`;
+    }
     if (q.type === "likert" || q.type === "prepost")
       el.querySelectorAll(".row").forEach(r => r.classList.toggle("error", !rowDone(q, r.dataset.rid)));
     if (!ok && !first) first = el;
