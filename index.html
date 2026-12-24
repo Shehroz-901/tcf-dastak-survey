@@ -144,6 +144,9 @@
   .done h2{font-size:22px;font-weight:650;margin:0 0 4px}
   .done .ur{text-align:center}
   .done p{color:var(--ink-2)}
+  .banner.resume{background:var(--brand-soft);border-color:#cfe5e5;color:var(--ink-2)}
+  .banner.resume .ur{margin:4px 0 6px;font-size:13.5px}
+  .banner .link{min-width:0;padding:5px 12px;font-size:13px}
   .banner{background:#fff8e6;border:1px solid #f1d38a;padding:10px 12px;border-radius:10px;margin-bottom:16px;font-size:13.5px}
 </style>
 </head>
@@ -159,6 +162,11 @@
 <main>
   <div id="testBanner" class="banner hidden">
     <b>Test mode:</b> FLOW_URL has not been set yet, so responses are not being saved. The data that would be sent is shown at the end of the form.
+  </div>
+  <div id="resumeBox" class="banner resume hidden">
+    <b>Welcome back!</b> Your earlier answers have been saved, so you can continue where you left off.
+    <div class="ur">خوش آمدید! آپ کے پچھلے جوابات محفوظ ہیں، آپ وہیں سے جاری رکھ سکتے ہیں جہاں چھوڑا تھا۔</div>
+    <button type="button" class="btn-ghost link" id="startOver">Start over</button>
   </div>
   <div id="pages"></div>
 
@@ -710,11 +718,13 @@ function alignHeaders(){
   });
 }
 window.addEventListener("resize", alignHeaders);
-function show(pi){
+function show(pi, fromHistory){
   cur = pi;
+  if (!fromHistory){ try { history.pushState({p: pi}, ""); } catch(_){} }
   document.querySelectorAll(".page").forEach((p, i) => p.classList.toggle("active", i === pi));
   refresh();
   alignHeaders();
+  saveDraft();
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
@@ -758,7 +768,7 @@ function validatePage(pi){
 }
 
 /* ---------- build the row that goes to SharePoint / Excel ---------- */
-const RESPONSE_ID = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
+let RESPONSE_ID = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
 function buildRow(){
   const row = {
     response_id: RESPONSE_ID,                 // technical: used by Power Automate (Title) and to remove duplicates
@@ -835,6 +845,7 @@ async function submit(){
   }
 }
 function finish(testMode, row){
+  submitted = true; clearDraft();
   document.getElementById("pages").classList.add("hidden");
   document.getElementById("nav").classList.add("hidden");
   document.getElementById("failBox").classList.add("hidden");
@@ -850,7 +861,7 @@ async function flushQueue(){
   if (!flowReady()) return 0;
   let sent = 0;
   for (const row of readQueue()){
-    try { await sendWithRetry(row); dequeue(row.response_id); sent++; } catch(_) { break; }
+    try { await sendWithRetry(row); dequeue(row.response_id); sent++; if (row.response_id === RESPONSE_ID && !submitted) finish(false); } catch(_) { break; }
   }
   return sent;
 }
@@ -859,6 +870,38 @@ document.getElementById("retryBtn").onclick = async () => {
   await flushQueue();
   if (readQueue().length === 0) finish(false);
   else { b.disabled = false; b.innerHTML = `Try again <span class="ur">دوبارہ بھیجیں</span>`; alert("Still no connection. Please try again in a few minutes.\nابھی بھی رابطہ نہیں ہو سکا۔ چند منٹ بعد دوبارہ کوشش کریں۔"); }
+};
+
+/* ---------- saved progress: answers are kept on the phone until the form is submitted ---------- */
+const DRAFT_KEY = "dastak_draft_v1";
+let submitted = false;
+function saveDraft(){
+  if (submitted || !Object.keys(A).length) return;
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({a: A, p: cur, id: RESPONSE_ID, t: Date.now()})); } catch(_){}
+}
+function loadDraft(){
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (!d || !d.a || !Object.keys(d.a).length || Date.now() - d.t > 60 * 24 * 3600 * 1000) return null;
+    return d;
+  } catch(_){ return null; }
+}
+function clearDraft(){ try { localStorage.removeItem(DRAFT_KEY); } catch(_){} }
+const draft = loadDraft();
+if (draft){ Object.assign(A, draft.a); if (draft.id) RESPONSE_ID = draft.id; }
+document.addEventListener("input", saveDraft);
+document.addEventListener("change", saveDraft);
+document.addEventListener("pointerup", () => setTimeout(saveDraft, 50));
+window.addEventListener("pagehide", saveDraft);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveDraft(); });
+window.addEventListener("beforeunload", e => { if (!submitted && Object.keys(A).length){ saveDraft(); e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("popstate", e => {
+  if (submitted || !e.state || typeof e.state.p !== "number") return;
+  show(visiblePage(e.state.p) ? e.state.p : prevVisible(cur), true);
+});
+document.getElementById("startOver").onclick = () => {
+  if (!confirm("Start the survey again? Your saved answers will be cleared.\nکیا آپ سروے دوبارہ شروع کرنا چاہتے ہیں؟ آپ کے محفوظ جوابات مٹ جائیں گے۔")) return;
+  submitted = true; clearDraft(); location.replace(location.pathname + location.search);
 };
 
 /* ---------- start ---------- */
@@ -870,13 +913,17 @@ PAGES.forEach(p => {
 });
 document.getElementById("nextBtn").onclick = () => {
   if (cur > 0 && !validatePage(cur)) return;
+  document.getElementById("resumeBox").classList.add("hidden");
   const n = nextVisible(cur);
   if (n === -1) submit(); else show(n);
 };
 document.getElementById("backBtn").onclick = () => show(prevVisible(cur));
 if (!flowReady()) document.getElementById("testBanner").classList.remove("hidden");
+const startPage = draft && typeof draft.p === "number" && draft.p > 0 && visiblePage(draft.p) ? draft.p : 0;
+try { history.replaceState({p: startPage}, ""); } catch(_){}
+show(startPage, true);
+if (draft) document.getElementById("resumeBox").classList.remove("hidden");
 flushQueue();          // a response that could not be sent last time goes out now, in the background
-show(0);
 </script>
 </body>
 </html>
